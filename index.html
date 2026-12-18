@@ -622,7 +622,7 @@
     .wk-tbl td.num { width: 44px; padding-right: 12px; }
   }
 
-  /* Sticky Navigation & Part II extensions */
+  /* Sticky Navigation, Weight Auto-Calibrator & Part II extensions */
   .season-topbar {
     position: sticky;
     top: 0;
@@ -642,7 +642,7 @@
     font-family: var(--f-mono);
     font-size: 11px;
   }
-  .season-jumps { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
+  .season-jumps { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; }
   .season-jumps a, .season-jumps button {
     font-family: var(--f-mono);
     font-size: 11px;
@@ -668,6 +668,98 @@
     background: var(--sub-soft);
     border-color: transparent;
     font-weight: 600;
+  }
+  .season-jumps .jump-wcal {
+    color: var(--accent);
+    background: var(--accent-soft);
+    border-color: transparent;
+    font-weight: 600;
+  }
+  .wcal-panel {
+    border-left: 4px solid var(--accent);
+    background: var(--surface);
+  }
+  .wcal-header {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+  .wcal-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 14px 18px;
+    padding: 12px 14px;
+    background: var(--surface-2);
+    border: 1px solid var(--line-soft);
+  }
+  .wcal-ctrl-block {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .wcal-ctrl-block label {
+    font-family: var(--f-mono);
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .wcal-spin {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 8px;
+    align-items: center;
+  }
+  .wcal-spin input[type="number"] {
+    font-family: var(--f-mono);
+    font-size: 17px;
+    font-weight: 600;
+    width: 82px;
+    padding: 4px 8px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    text-align: center;
+  }
+  .wcal-spin input[type="range"] {
+    flex: 1 1 120px;
+    accent-color: var(--accent);
+    cursor: pointer;
+  }
+  .wcal-presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .calc-preset.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+    font-weight: 600;
+  }
+  .wcal-status {
+    font-family: var(--f-mono);
+    font-size: 12px;
+    color: var(--ink-2);
+    background: var(--sub-soft);
+    border-left: 3px solid var(--sub);
+    padding: 9px 12px;
+    line-height: 1.5;
+  }
+  .wcal-status b { color: var(--ink); }
+  .live-tm {
+    display: inline-block;
+    font-family: var(--f-mono);
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 1px 7px;
+    margin-left: 6px;
+    vertical-align: baseline;
   }
   .part-divider {
     margin-top: 32px;
@@ -726,12 +818,12 @@
 <nav class="season-topbar" aria-label="Навигация по сезону 2026–2027">
   <div class="season-topbar-in">
     <div class="season-jumps">
-      <a href="#top-winter">I · Зима на пороге (нед. 1–23)</a>
+      <a href="#top-winter">I · Зима (1–23)</a>
       <button type="button" class="jump-now" id="jumpCurrentWeek">Сегодняшняя неделя</button>
-      <a href="#part-spring" class="jump-part2">II · Весна–лето: sub-18 + Триатлон (нед. 24–35) ↓</a>
-      <a href="#flat-5k">Плоские 5 км и 5 вёрст</a>
-      <a href="#p2-calendar">Календарь апр–июл</a>
-      <a href="#triathlon-block">Триатлон и сборы</a>
+      <a href="#weight-calibrator" class="jump-wcal" id="topWeightBadge">Вес 79,5 кг → ПАНО 4:26 · 13,5 км/ч</a>
+      <a href="#treadmill-guide">Шпаргалка дорожки</a>
+      <a href="#part-spring" class="jump-part2">II · Весна–лето (24–35) ↓</a>
+      <a href="#flat-5k">Плоские 5 км</a>
       <a href="https://dimak7750-ship-it.github.io/zima-na-poroge/" target="_blank" rel="noopener">Дневник Garmin ↗</a>
     </div>
     <button type="button" class="calc-preset" id="themeBtn">Тема: Авто</button>
@@ -834,60 +926,172 @@
       <p><b>Зоны в часах.</b> Garmin теперь считает их от 182: Z1 61–76% (111–138), Z2 76–85% (138–155), Z3 85–91% (155–166), Z4 91–95% (166–173), Z5 95–109% (173–198). Из-за этого почти весь субпорог попадает в Z5 «Максимум» — пугаться не надо, ориентир в плане всё равно в ударах. Если хочется, чтобы зоны совпали с планом, можно поставить свои границы: 61 / 74 / 85 / 93 / 100 / 109%. Тогда Z2 лёгкий до 155, Z4 ровно субпорог 170–182, Z5 всё выше порога.</p>
     </div>
 
+    <div class="panel" style="border-left:4px solid var(--sub)">
+      <h2>Калибровка по факту Garmin (.FIT разбор · 18 декабря · вес 79,5 кг)</h2>
+      <div class="goals">
+        <div class="goal"><span class="lbl">Пульс на ПАНО</span><span class="val">181–182</span><span class="sub">подтверждён · выше идёт закисление</span></div>
+        <div class="goal"><span class="lbl">Реальный ПАНО сейчас</span><span class="val">4:26 /км</span><span class="sub">дорожка 1%: <b>13,5 км/ч</b> (при 79,5 кг)</span></div>
+        <div class="goal"><span class="lbl">Удельная мощность</span><span class="val">5,03 Вт/кг</span><span class="sub">мотор ~400 Вт цел · резерв в сходе к 74 кг</span></div>
+      </div>
+      <p><b>Что показал посекундный .FIT эталонной сессии 15 декабря (4×8 мин):</b> октябрьский темп 4:28/км (13,4 км/ч) при нынешнем весе 79,5 кг равен твоему <b>текущему порогу</b>, а не субпорогу — поэтому пульс пробивал 184–187, а паузы растянулись до 3–5,5 минут вместо 60 секунд. С 19 декабря все рабочие темпы откалиброваны под реальный ПАНО 4:26/км: <b>пауза 60 секунд неприкосновенна</b> — снижаем скорость ленты до <b>13,0–13,5 км/ч</b>, но отдых не удлиняем.</p>
+      <p><b>Поправка на датчик часов на дорожке:</b> без GPS акселерометр Garmin на запястье завышает скорость быстрого бега на 15–20% (рисовал 3:10/км на пульсе 168 и 4:07/км вместо 4:28/км). На тредмиле выставляй скорость <b>строго по дисплею дорожки в км/ч при уклоне 1%</b>, а по окончании выбирай в часах <b>«Калибровать и сохранить»</b> и вводи дистанцию с экрана тренажёра.</p>
+      <p><b>Зимний лёгкий бег:</b> по снегу шаг короче на 12–14 см, поэтому реальный Z1–Z2 на улице — <b>6:20–7:30 /км на пульсе 122–145</b>, а на дорожке (1%) — <b>5:36–6:10 /км (9,7–10,7 км/ч)</b>.</p>
+    </div>
+
+    <div class="panel wcal-panel" id="weight-calibrator">
+      <div class="wcal-header">
+        <div>
+          <p class="eyebrow" style="margin-bottom:4px">Живой пересчёт под утренний вес · сохраняется в браузере</p>
+          <h2>Автокалибровка темпов и скорости дорожки по твоему весу</h2>
+        </div>
+        <button type="button" class="calc-preset" id="wResetBtn">Сброс к факту 18.12 (79,5 кг)</button>
+      </div>
+      <p>Каждый сброшенный килограмм жира/воды при том же моторе (~400 Вт) возвращает тебе <b>~2,6–2,8 с/км (+0,13 км/ч на ленте)</b>. Введи утренний вес — таблица зон ниже, карточки для дорожки и подсказки в неделях пересчитаются мгновенно:</p>
+
+      <div class="wcal-grid">
+        <div class="wcal-ctrl-block">
+          <label for="wKgInput">Твой текущий вес (кг):</label>
+          <div class="wcal-spin">
+            <button type="button" class="calc-preset" id="wMinusBtn" aria-label="Минус 0,5 кг">−0,5</button>
+            <input id="wKgInput" type="number" min="68" max="90" step="0.1" value="79.5" aria-label="Текущий вес в кг">
+            <button type="button" class="calc-preset" id="wPlusBtn" aria-label="Плюс 0,5 кг">+0,5</button>
+            <input id="wKgRange" type="range" min="72.0" max="83.0" step="0.1" value="79.5" aria-label="Ползунок веса">
+          </div>
+          <div class="wcal-presets" id="wWeightPresets">
+            <button type="button" class="calc-preset active" data-w="79.5">79,5 кг · сейчас</button>
+            <button type="button" class="calc-preset" data-w="78.0">78,0 кг</button>
+            <button type="button" class="calc-preset" data-w="77.0">77,0 кг · янв</button>
+            <button type="button" class="calc-preset" data-w="75.5">75,5 кг · фев</button>
+            <button type="button" class="calc-preset" data-w="74.0">74,0 кг · боевой</button>
+          </div>
+        </div>
+
+        <div class="wcal-ctrl-block">
+          <label>Прирост самого мотора (от базы 18.12 ~400 Вт) и условия зала:</label>
+          <div class="wcal-presets" id="wEnginePresets">
+            <button type="button" class="calc-preset active" data-eng="0">0% · 400 Вт (декабрь / только вес)</button>
+            <button type="button" class="calc-preset" data-eng="1.5">+1,5% · ~406 Вт (конец янв)</button>
+            <button type="button" class="calc-preset" data-eng="3">+3% · ~412 Вт (фев–март)</button>
+            <button type="button" class="calc-preset" data-eng="4.5">+4,5% · ~418 Вт (весна пик)</button>
+          </div>
+          <div class="wcal-presets" style="margin-top:6px">
+            <button type="button" class="calc-preset" id="wHotGymBtn" aria-pressed="false">Зал: нормальный обдув (уклон 1%)</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="goals wcal-kpis">
+        <div class="goal" style="border-top-color:var(--hard)">
+          <span class="lbl">Текущий ПАНО (потолок ЧСС 182)</span>
+          <span class="val" id="wc-lt2-main">4:26 /км · 13,5 км/ч</span>
+          <span class="sub" id="wc-lt2-sub">Удельная мощность: 5,03 Вт/кг (~400 Вт)</span>
+        </div>
+        <div class="goal" style="border-top-color:var(--sub)">
+          <span class="lbl">Дорожка 1% · Длинный (4×8 / 3×10)</span>
+          <span class="val" id="wc-subl-main">13,0–13,1 км/ч</span>
+          <span class="sub" id="wc-subl-sub">Темп ленты: 4:35–4:38 /км · пауза 60–90 с</span>
+        </div>
+        <div class="goal" style="border-top-color:var(--sub)">
+          <span class="lbl">Дорожка 1% · Средний (8–10×1000)</span>
+          <span class="val" id="wc-subm-main">13,3–13,5 км/ч</span>
+          <span class="sub" id="wc-subm-sub">Темп ленты: 4:27–4:30 /км · пауза строго 60 с</span>
+        </div>
+        <div class="goal" style="border-top-color:var(--accent)">
+          <span class="lbl">Дорожка 1% · Короткий (3 мин ч/з 45 с)</span>
+          <span class="val" id="wc-subs-main">13,5–13,7 км/ч</span>
+          <span class="sub" id="wc-subs-sub">Темп: 4:23–4:26 /км · манеж 400 м: 1:43–1:45</span>
+        </div>
+      </div>
+
+      <div class="wcal-status" id="wc-status-bar">
+        База 18.12 (79,5 кг): активен <b>Блок A (реал)</b> · Лёгкий кросс на дорожке (1%): <b>9,7–10,7 км/ч (5:36–6:10/км)</b> · Расчётный эквивалент 5 км (манеж/сухо): <b>~20:00</b>
+      </div>
+    </div>
+
     <div class="tbl-wrap">
       <table>
         <thead>
-          <tr><th>Зона</th><th class="num">Темп</th><th class="num">Пульс · % ПАНО 182</th><th class="num">Зона Garmin</th><th>Где используется</th></tr>
+          <tr>
+            <th>Зона <span id="zt-weight-tag" style="font-weight:400;color:var(--sub)">(вес 79,5 кг)</span></th>
+            <th class="num">Манеж / улица</th>
+            <th class="num">Дорожка (1%) · темп</th>
+            <th class="num">Дорожка (1%) · скорость</th>
+            <th class="num">Пульс (от ПАНО 182)</th>
+            <th>Как выполнять на дорожке и в манеже</th>
+          </tr>
         </thead>
         <tbody>
           <tr>
-            <th scope="row">Лёгкий</th>
-            <td class="num">5:15–5:45</td>
-            <td class="num">74–82% · 135–150</td>
-            <td class="num">Z1–Z2</td>
-            <td>Всё, что не помечено как работа. Если лёгкие бегаются быстрее — метод не сработает</td>
+            <th scope="row">Лёгкий (зима)</th>
+            <td class="num" id="zt-easy-out">5:35–6:10 (манеж)<br><span style="color:var(--muted);font-size:11px">6:20–7:30 (снег)</span></td>
+            <td class="num" id="zt-easy-tp">5:36–6:10 /км</td>
+            <td class="num"><b id="zt-easy-spd">9,7–10,7 км/ч</b></td>
+            <td class="num">122–145 · Z1–Z2</td>
+            <td>Пн, Ср, Пт, Вс + разминка/заминка. Зимой решает только пульс ≤ 145, а не темп по снегу</td>
           </tr>
           <tr class="key-row">
             <th scope="row">Суб · длинный</th>
-            <td class="num">4:22–4:28</td>
-            <td class="num">93–98% · 170–178</td>
-            <td class="num">Z4–Z5</td>
-            <td>4×8 мин, 3×10 мин — между темпом полумарафона и 30 км</td>
+            <td class="num" id="zt-subl-out">4:34–4:38 /км</td>
+            <td class="num" id="zt-subl-tp"><b>4:35–4:38 /км</b></td>
+            <td class="num"><b style="color:var(--sub)" id="zt-subl-spd">13,0–13,1 км/ч</b><br><span style="color:var(--muted);font-size:11px" id="zt-subl-btn">цель: 13,1 км/ч</span></td>
+            <td class="num">170–178 · 93–98%</td>
+            <td>Вт: <b>4×8 мин, 3×10 мин, 5×6 мин</b> строго ч/з 60–90 с (шаг 4–5 км/ч или борта)</td>
           </tr>
           <tr class="key-row">
             <th scope="row">Суб · средний</th>
-            <td class="num">4:15–4:22</td>
-            <td class="num">96–99% · 174–180</td>
-            <td class="num">Z5</td>
-            <td>10×1000 м через 60 с — между темпом 10 и 15 км</td>
+            <td class="num" id="zt-subm-out">4:26–4:30 /км</td>
+            <td class="num" id="zt-subm-tp"><b>4:27–4:30 /км</b></td>
+            <td class="num"><b style="color:var(--sub)" id="zt-subm-spd">13,3–13,5 км/ч</b><br><span style="color:var(--muted);font-size:11px" id="zt-subm-btn">цель: 13,4 км/ч</span></td>
+            <td class="num">174–180 · 96–99%</td>
+            <td>Чт (и Сб 19.12): <b>8–10×1000 м</b> · на дорожке по времени <b>8–10×4:28 строго ч/з 60 с</b></td>
           </tr>
           <tr class="key-row">
-            <th scope="row">Суб · короткий</th>
-            <td class="num">4:05–4:15</td>
-            <td class="num">97–100% · 176–182</td>
-            <td class="num">Z5</td>
-            <td>25×400 м через 30 с — это 1:38–1:42 на круг</td>
+            <th scope="row">Суб · короткий<br><span style="font-weight:400;color:var(--muted);font-size:10.5px">дорожка 3 мин</span></th>
+            <td class="num">—<br><span style="color:var(--muted);font-size:11px">замена 400-к</span></td>
+            <td class="num" id="zt-sub3m-tp"><b>4:23–4:26 /км</b></td>
+            <td class="num"><b style="color:var(--sub)" id="zt-sub3m-spd">13,5–13,7 км/ч</b><br><span style="color:var(--muted);font-size:11px" id="zt-sub3m-btn">цель: 13,6 км/ч</span></td>
+            <td class="num">176–181 · 97–99%</td>
+            <td>Сб без манежа: <b>10–12×3 мин ч/з 45 с</b> (чтобы не тратить пол-отрезка на разгон ленты)</td>
+          </tr>
+          <tr class="key-row">
+            <th scope="row">Суб · короткий<br><span style="font-weight:400;color:var(--muted);font-size:10.5px">манеж 400 м / борта</span></th>
+            <td class="num" id="zt-sub400-out"><b>1:43–1:45</b> /400м<br><span style="color:var(--muted);font-size:11px">4:18–4:22 /км</span></td>
+            <td class="num" id="zt-sub400-tp">4:19–4:23 /км<br><span style="color:var(--muted);font-size:11px">1:44 на ленте</span></td>
+            <td class="num"><b id="zt-sub400-spd">13,7–13,9 км/ч</b><br><span style="color:var(--muted);font-size:11px">прыжок на борта 30 с</span></td>
+            <td class="num">176–182 · ≤100%</td>
+            <td>Сб в манеже: <b>18–22×400 м ч/з 30 с</b> (на дорожке — только если сходишь на боковые борта, не тормозя ленту)</td>
           </tr>
           <tr>
-            <th scope="row">Порог</th>
-            <td class="num">4:12–4:17</td>
-            <td class="num">100–102% · 182–186</td>
-            <td class="num">Z5</td>
-            <td>Темп часовой гонки (≈15 км). Это не рабочая зона, а потолок: субпорог держится ниже</td>
+            <th scope="row">Порог (ПАНО)</th>
+            <td class="num" id="zt-lt2-out">4:25–4:28 /км</td>
+            <td class="num" id="zt-lt2-tp">4:26 /км</td>
+            <td class="num"><b id="zt-lt2-spd">13,5 км/ч</b></td>
+            <td class="num">181–183 · 100%</td>
+            <td>Текущий часовой потолок. <b>Не рабочая зона:</b> если пульс ушёл за 182 — убавь ленту на 0,3 км/ч</td>
           </tr>
           <tr>
             <th scope="row">Выше порога</th>
-            <td class="num">3:50–3:58</td>
-            <td class="num">104–108% · 190–197</td>
-            <td class="num">Z5</td>
-            <td>Только с 15 февраля: 5×3 мин, 6×800 м</td>
+            <td class="num" id="zt-vo2-out">3:56–4:00 /км<br><span style="color:var(--muted);font-size:11px">март: 3:51–3:54</span></td>
+            <td class="num" id="zt-vo2-tp">3:58–4:02 /км</td>
+            <td class="num"><b style="color:var(--hard)" id="zt-vo2-spd">14,9–15,1 км/ч</b><br><span style="color:var(--muted);font-size:11px">март ~75 кг: 15,5 км/ч</span></td>
+            <td class="num">188–196 · 104–108%</td>
+            <td>Только с 15 февраля (Чт): <b>5×3 мин ч/з 2 мин, 6×800 м ч/з 90 с, 8×600 м</b></td>
+          </tr>
+          <tr>
+            <th scope="row">Спринты в гору</th>
+            <td class="num">Крутой подъём<br><span style="color:var(--muted);font-size:11px">6×12 секунд</span></td>
+            <td class="num">3:38–3:52 /км<br><span style="color:var(--muted);font-size:11px">уклон 8–10%!</span></td>
+            <td class="num"><b>15,5–16,5 км/ч</b><br><span style="color:var(--muted);font-size:11px">при уклоне 8–10%</span></td>
+            <td class="num">не по пульсу</td>
+            <td>Пн с Недели 8: 6×12 с (сход на борта при работающей ленте, полный отдых 90–120 с)</td>
           </tr>
           <tr>
             <th scope="row">Целевой 5 км</th>
-            <td class="num">3:36</td>
-            <td class="num">—</td>
-            <td class="num">—</td>
-            <td>Весна, после специального цикла</td>
+            <td class="num">3:42 (04.04)<br><b>3:35 (29.05)</b></td>
+            <td class="num">3:42 → 3:35 /км</td>
+            <td class="num"><b>16,2 → 16,7 км/ч</b></td>
+            <td class="num">192–202</td>
+            <td>Лужники 4 апреля (~18:30–18:45) → плоский «5 вёрст» 29 мая (&lt; 18:00 при боевом весе 74 кг)</td>
           </tr>
         </tbody>
       </table>
@@ -896,12 +1100,36 @@
     <div class="tbl-wrap">
       <table>
         <thead>
-          <tr><th>Блок темпов</th><th class="num">8–10 мин</th><th class="num">1000 м</th><th class="num">400 м</th><th>Когда включается</th></tr>
+          <tr>
+            <th>Блок темпов</th>
+            <th class="num">Длинный (8–10 мин)<br><span style="font-weight:400">темп и лента 1%</span></th>
+            <th class="num">Средний (1000 м)<br><span style="font-weight:400">темп и лента 1%</span></th>
+            <th class="num">Короткий (400 м / 3 мин)<br><span style="font-weight:400">манеж и лента 1%</span></th>
+            <th>Условие включения и ориентир веса</th>
+          </tr>
         </thead>
         <tbody>
-          <tr><th scope="row">A</th><td class="num">4:28</td><td class="num">4:22</td><td class="num">1:42</td><td>С 16 ноября. Первые две недели — на 2–5 с/км медленнее</td></tr>
-          <tr class="key-row"><th scope="row">B</th><td class="num">4:25</td><td class="num">4:18</td><td class="num">1:40</td><td>С 4 января — <b>только если 1 января ≤ 19:30</b>. Иначе остаётся A</td></tr>
-          <tr><th scope="row">C</th><td class="num">4:22</td><td class="num">4:15</td><td class="num">1:38</td><td>С 22 февраля — <b>только если тест 20 февраля ≤ 11:05</b>. Иначе остаётся предыдущий</td></tr>
+          <tr class="key-row" id="blk-row-A">
+            <th scope="row">A (реал)</th>
+            <td class="num"><b>4:35 /км</b><br><span style="color:var(--sub);font-size:11.5px">лента: <b>13,1 км/ч</b></span></td>
+            <td class="num"><b>4:28 /км</b><br><span style="color:var(--sub);font-size:11.5px">лента: <b>13,4 км/ч</b></span></td>
+            <td class="num">400 м: <b>1:44</b> (13,8)<br><span style="color:var(--sub);font-size:11.5px">3 мин: <b>4:24 · 13,6 км/ч</b></span></td>
+            <td><b>Активен с 19 декабря</b> (вес ~79,5 кг, ПАНО 4:26/км = 13,5 км/ч). Железно держать паузу 60 с и ЧСС ≤ 180</td>
+          </tr>
+          <tr id="blk-row-B">
+            <th scope="row">B</th>
+            <td class="num"><b>4:28 /км</b><br><span style="color:var(--sub);font-size:11.5px">лента: <b>13,4 км/ч</b></span></td>
+            <td class="num"><b>4:22 /км</b><br><span style="color:var(--sub);font-size:11.5px">лента: <b>13,7 км/ч</b></span></td>
+            <td class="num">400 м: <b>1:42</b> (14,1)<br><span style="color:var(--sub);font-size:11.5px">3 мин: <b>4:19 · 13,9 км/ч</b></span></td>
+            <td>Январь (~77 кг) — <b>только если</b> 1 января по сухому ≤ 19:40 <b>ИЛИ</b> на Эталоне №2 (26.01) пульс на 13,1 км/ч ≤ 174</td>
+          </tr>
+          <tr id="blk-row-C">
+            <th scope="row">C</th>
+            <td class="num"><b>4:22 /км</b><br><span style="color:var(--sub);font-size:11.5px">лента: <b>13,7 км/ч</b></span></td>
+            <td class="num"><b>4:15 /км</b><br><span style="color:var(--sub);font-size:11.5px">лента: <b>14,1 км/ч</b></span></td>
+            <td class="num">400 м: <b>1:39</b> (14,5)<br><span style="color:var(--sub);font-size:11.5px">3 мин: <b>4:13 · 14,2 км/ч</b></span></td>
+            <td>С 22 февраля (~75,5 кг) — <b>только если тест 3 км 20.02 ≤ 11:05–11:08</b>. Иначе остаётся Блок B</td>
+          </tr>
         </tbody>
       </table>
     </div>
@@ -913,18 +1141,18 @@
       <div class="tbl-wrap">
         <table>
           <thead>
-            <tr><th>Период</th><th class="num">4×8 мин</th><th class="num">Пятёрка на этом пороге</th></tr>
+            <tr><th>Период и целевой вес</th><th class="num">Эталон 4×8 мин (ЧСС ~176)</th><th class="num">Скорость дорожки (1%)</th><th class="num">Эквивалент 5 км</th></tr>
           </thead>
           <tbody>
-            <tr><th scope="row">Декабрь</th><td class="num">4:28</td><td class="num">~19:40</td></tr>
-            <tr><th scope="row">Январь</th><td class="num">4:24</td><td class="num">~19:20</td></tr>
-            <tr><th scope="row">Февраль</th><td class="num">4:19</td><td class="num">~18:55</td></tr>
-            <tr><th scope="row">Март</th><td class="num">4:14</td><td class="num">~18:30</td></tr>
+            <tr><th scope="row">Декабрь (79,5 кг · факт)</th><td class="num">4:35–4:37 /км</td><td class="num"><b>13,0–13,1 км/ч</b></td><td class="num">~20:00</td></tr>
+            <tr><th scope="row">Конец января (~77,0–77,5 кг)</th><td class="num">4:28–4:30 /км</td><td class="num"><b>13,3–13,4 км/ч</b></td><td class="num">~19:25–19:30</td></tr>
+            <tr><th scope="row">Конец февраля (~75,5–76,0 кг)</th><td class="num">4:21–4:23 /км</td><td class="num"><b>13,7–13,8 км/ч</b></td><td class="num">~18:55–19:00</td></tr>
+            <tr><th scope="row">Конец марта (~74,5 кг)</th><td class="num">4:16–4:18 /км</td><td class="num"><b>14,0–14,1 км/ч</b></td><td class="num">~18:30–18:40</td></tr>
           </tbody>
         </table>
       </div>
-      <p><b>Про 4 апреля честно:</b> реалистичный выход — 18:20–18:40, при хорошем дне ближе к 18:15. То есть твои «хотя бы 18:30» берутся с запасом, а вот сами 18:00 в апреле маловероятны, и это нормально: апрельский старт закрывает базовый цикл, а не сезон. 18:00 и 10:30 на трёшке — это май-июнь, после шести-восьми недель специальной работы, когда накопленный за зиму порог доводится до гоночной формы.</p>
-      <p>Контрольных точек по пути три: 1 января — ожидание 19:15–19:30, база ещё не сработала. 20 февраля на трёшке — 10:55–11:05. И 4 апреля — настоящий замер на шоссе в Лужниках. Кросс 10 апреля по грунту ни с чем не сравнивай: он бежится за команду, через шесть дней после главного старта.</p>
+      <p><b>Про 4 апреля честно (с учётом декабрьской калибровки):</b> реалистичный выход в Лужниках при плавном сходе веса к 74,5 кг — <b>18:30–18:45</b> (при идеальном дне ближе к 18:25). А сами <b>&lt; 18:00 на 5 км</b> и <b>&lt; 10:30 на 3 км</b> решаются в мае–июне (Часть II ниже) при боевом весе 73,5–74 кг, после 7 недель специальной работы.</p>
+      <p>Контрольных точек три: <b>1 января</b> — честное ожидание <b>19:40–20:05</b> по сухому покрытию (в снег делай скидку 30–45 с и смотри на пульс, база Фазы 2 только началась). <b>20 февраля</b> на трёшке в манеже — <b>10:58–11:08</b>. И <b>4 апреля</b> — шоссе в Лужниках.</p>
       <p><b>Правило:</b> если контрольная точка не подтвердила строку таблицы, темпы не повышаются. Остаёшься на прежнем блоке и добавляешь отрезок — это и есть прогрессия по методу. Сползти за порог, догоняя собственный прогноз, — главная ошибка, от которой Singles предостерегает.</p>
     </div>
   </section>
@@ -1086,22 +1314,22 @@
         <tbody>
           <tr>
             <th scope="row">Пн</th>
-            <td><b>11 км легко</b> + СБУ 15 мин + 5×100 м страйдов. Плавание с тренером</td>
+            <td><b>11 км легко</b> (снег: по пульсу 122–145 · дорожка 1%: <b>5:36–6:10/км = 9,7–10,7 км/ч</b>) + СБУ 15 мин + 5×100 м страйдов. Плавание с тренером</td>
             <td class="num">11 км</td>
           </tr>
           <tr class="key-row">
             <th scope="row">Вт</th>
-            <td><span class="pill sub">субпорог</span><b>4×8 мин через 60 с</b> по 4:25–4:28 <span class="pill str">силовая</span> после бега</td>
+            <td><span class="pill sub">субпорог</span><b>4×8 мин строго через 60 с</b> по 4:35 (дорожка 1%: <b>4:35/км = 13,1 км/ч</b>; в Блоке B → 4:28 / 13,4 км/ч; в C → 4:22 / 13,7 км/ч) <span class="pill str">силовая</span> после бега</td>
             <td class="num">14 км</td>
           </tr>
           <tr>
             <th scope="row">Ср</th>
-            <td><span class="pill rest">кафедра</span><b>10–11 км спокойно</b> по 5:15–5:45 — и больше ничего. Ни силовой, ни ускорений</td>
+            <td><span class="pill rest">кафедра</span><b>10–11 км спокойно по пульсу (125–145)</b> — по снегу 6:20–7:30/км, на дорожке 1% <b>5:40–6:10/км (9,7–10,6 км/ч)</b>. Ни силовой, ни ускорений</td>
             <td class="num">11 км</td>
           </tr>
           <tr class="key-row">
             <th scope="row">Чт</th>
-            <td><span class="pill sub">субпорог</span><b>10×1000 м через 60 с</b> по 4:18–4:22</td>
+            <td><span class="pill sub">субпорог</span><b>8–10×1000 м строго через 60 с</b> по 4:28 (дорожка 1%: <b>8–10×4:28 при 13,4 км/ч</b>; в Блоке B → 4:22 / 13,7 км/ч; в C → 4:15 / 14,1 км/ч)</td>
             <td class="num">14 км</td>
           </tr>
           <tr>
@@ -1111,12 +1339,12 @@
           </tr>
           <tr class="key-row">
             <th scope="row">Сб</th>
-            <td><span class="pill sub">субпорог</span><b>25×400 м через 30 с</b> по 1:40–1:42 на круг <span class="pill str">силовая №2</span> после бега. Нет манежа — 13×3 мин через 45 с на дорожке</td>
+            <td><span class="pill sub">субпорог</span><b>18–22×400 м через 30 с</b> по 1:44 → 1:42 <span class="pill str">силовая №2</span> после бега. <b>На дорожке (1%):</b> 10–12×3 мин ч/з 45 с по <b>4:24/км (13,6 км/ч)</b> → в Блоке B <b>4:19/км (13,9 км/ч)</b>, в C <b>4:13/км (14,2 км/ч)</b></td>
             <td class="num">12 км</td>
           </tr>
           <tr>
             <th scope="row">Вс</th>
-            <td><b>Длительная 18 км</b> по 5:15–5:40, вся легко. Велостанок 45 мин вечером по желанию</td>
+            <td><b>Длительная 16–18 км</b> вся легко в Z1 (ЧСС 125–140: по снегу до 95–105 мин, на дорожке 1% <b>5:40–6:05/км = 9,9–10,6 км/ч</b>). Велостанок 45 мин по желанию</td>
             <td class="num">18 км</td>
           </tr>
         </tbody>
@@ -1172,7 +1400,7 @@
   <section class="sec">
     <div class="sec-head">
       <h2>Календарь на 23 недели</h2>
-      <p>Темпы стоят по блокам A → B → C и меняются только после контрольных точек (1 января, 20 февраля). Цифра в сессии — потолок: пульс выше 182 или рвущиеся фразы важнее неё. Лёгкий бег везде 5:15–5:45, длительная 5:15–5:40. Разминка перед качественной работой 3 км, заминка 2 км — в объём дня уже включены.</p>
+      <p>Темпы стоят по блокам A → B → C и меняются только после контрольных точек (1 января, 20 февраля). Цифра в сессии — потолок: пульс выше 182 или рвущиеся фразы важнее неё. Лёгкий бег и длительная зимой строго по пульсу Z1–Z2 (122–145 уд/мин: на дорожке 1% — 5:36–6:10/км = 9,7–10,7 км/ч; по снегу на улице — 6:20–7:30/км). Разминка перед качественной работой 3 км, заминка 2 км — в объём дня уже включены.</p>
     </div>
 
     <div class="cal">
@@ -1284,11 +1512,11 @@
         </div>
         <table class="wk-tbl">
           <tr><th>Пн 14</th><td>10 км легко + СБУ + 5×100 м<span class="add">Плавание с тренером</span></td><td class="num">10</td></tr>
-          <tr class="q"><th>Вт 15</th><td><b>4×8 мин через 60 с</b> на пульсе ~176, ориентир 4:28<span class="add">Эталонная сессия №1 — фиксируй темп и средний пульс<br><b>Прыжки</b> до штанги: пого 2×20, прыжки вверх с резиной 3×5, snap-down 2×5 — ~55 контактов<br><b>Силовая А</b> после бега: присед 4×6 при 80% — первая по-настоящему тяжёлая · румынская тяга 3×6 при 70% · носки стоя 4×8</span></td><td class="num">14</td></tr>
+          <tr class="q"><th>Вт 15</th><td><b>4×8 мин через 60 с</b> на пульсе ~176, ориентир 4:28<span class="add">Эталонная сессия №1 — выполнена 15.12 (.FIT факт при 79,5 кг: лента 4:28 = 13,4 км/ч оказалась текущим ПАНО, пульс ушёл в 184–187 → темпы откалиброваны на реальный Блок A)<br><b>Прыжки</b> до штанги: пого 2×20, прыжки вверх с резиной 3×5, snap-down 2×5 — ~55 контактов<br><b>Силовая А</b> после бега: присед 4×6 при 80% — первая по-настоящему тяжёлая · румынская тяга 3×6 при 70% · носки стоя 4×8</span></td><td class="num">14</td></tr>
           <tr><th>Ср 16</th><td>11 км спокойно</td><td class="num">11</td></tr>
           <tr><th>Чт 17</th><td>9 км легко</td><td class="num">9</td></tr>
           <tr><th>Пт 18</th><td>5 км трусцой + СБУ 12 мин<span class="add">Плавание утром, спокойно</span></td><td class="num">5</td></tr>
-          <tr class="q"><th>Сб 19</th><td><b>8×1000 м через 60 с</b> по 4:22<span class="add"><b class="alt2">Нет манежа:</b> на дорожке по времени — 8×4:20 через 60 с<br><b>Силовая Б</b> после бега: болгарские 3×8/нога · мост 3×10 · носки сидя 3×12 · копенгагенская 3×20 с · боковая планка 2×30 с. Запас 3 повтора<br><b class="alt">Либо старт:</b> Кубок Президентской академии — <b>3000 м</b> по 4:00–4:05/км. Тогда без силовой</span></td><td class="num">12</td></tr>
+          <tr class="q"><th>Сб 19</th><td><b>8×1000 м строго через 60 с</b> по 4:28 (реал Блок A)<span class="live-tm" data-tm="subM"></span><span class="add"><b class="alt2">На дорожке (уклон 1%):</b> по времени <b>8×4:28 строго через 60 с</b> — реальный темп <b>4:27–4:30/км</b>, скорость ленты <b>13,3–13,5 км/ч (цель 13,4 км/ч)</b>, ЧСС ≤ 180. В конце на часах «Калибровать и сохранить»<br><b>Силовая Б</b> после бега: болгарские 3×8/нога · мост 3×10 · носки сидя 3×12 · копенгагенская 3×20 с · боковая планка 2×30 с. Запас 3 повтора<br><b class="alt">Либо старт:</b> Кубок Президентской академии — <b>3000 м</b> по 4:00–4:05/км. Тогда без силовой</span></td><td class="num">12</td></tr>
           <tr><th>Вс 20</th><td>Длительная 15 км</td><td class="num">15</td></tr>
         </table>
       </div>
@@ -1301,12 +1529,12 @@
           <p class="wk-focus">Третья сессия заходит в четверг. Если к субботе ноги тяжёлые — короткий формат урезать, а не терпеть.</p>
         </div>
         <table class="wk-tbl">
-          <tr><th>Пн 21</th><td>10 км легко + СБУ + <b>6×12 с в гору</b><span class="add">Спринты в максимальную гору с полным восстановлением — нейромышечная работа, не лактатная · Плавание с тренером</span></td><td class="num">10</td></tr>
-          <tr class="q"><th>Вт 22</th><td><b>4×8 мин через 60 с</b> по 4:28<span class="add"><b>Прыжки</b> до штанги: пого 2×20, прыжки вверх с резиной 3×5, snap-down 2×5 — ~55 контактов<br><b>Силовая А</b> после бега: присед 4×5 при 80% · румынская тяга 3×5 при 72% · носки стоя 4×8</span></td><td class="num">13</td></tr>
+          <tr><th>Пн 21</th><td>10 км легко + СБУ + <b>6×12 с в гору</b><span class="add">Спринты с полным отдыхом 90–120 с (в снег — на дорожке: <b>уклон 8–10%, скорость 15,5–16,5 км/ч = 3:38–3:52/км</b> со сходом на борта, либо сухая лестница) · Плавание с тренером</span></td><td class="num">10</td></tr>
+          <tr class="q"><th>Вт 22</th><td><b>4×8 мин строго через 60 с</b> по 4:35 (дорожка 1%: <b>темп 4:34–4:38/км · скорость 13,0–13,1 км/ч</b>, ЧСС 170–178)<span class="live-tm" data-tm="subL"></span><span class="add"><b>Прыжки</b> до штанги: пого 2×20, прыжки вверх с резиной 3×5, snap-down 2×5 — ~55 контактов<br><b>Силовая А</b> после бега: присед 4×5 при 80% · румынская тяга 3×5 при 72% · носки стоя 4×8</span></td><td class="num">13</td></tr>
           <tr><th>Ср 23</th><td>11 км спокойно</td><td class="num">11</td></tr>
-          <tr class="q"><th>Чт 24</th><td><b>8×1000 м через 60 с</b> по 4:22</td><td class="num">13</td></tr>
+          <tr class="q"><th>Чт 24</th><td><b>8×1000 м строго через 60 с</b> по 4:28<span class="live-tm" data-tm="subM"></span><span class="add"><b class="alt2">На дорожке (уклон 1%):</b> по времени <b>8×4:28 строго через 60 с</b> — темп <b>4:27–4:30/км</b>, скорость <b>13,3–13,5 км/ч (13,4 км/ч)</b>, ЧСС ≤ 180</span></td><td class="num">13</td></tr>
           <tr><th>Пт 25</th><td>6 км трусцой + СБУ 12 мин<span class="add">Плавание утром, спокойно</span></td><td class="num">6</td></tr>
-          <tr class="q"><th>Сб 26</th><td><b>18×400 м через 30 с</b> по 1:42<span class="add"><b class="alt2">Нет манежа:</b> 10×3 мин через 45 с на дорожке, пульс до 182<br><b>Силовая Б</b> после бега: болгарские 3×6/нога · мост 3×8 · step-up 3×6/нога · носки сидя 3×12 · копенгагенская 3×25 с. Запас 3 повтора</span></td><td class="num">11</td></tr>
+          <tr class="q"><th>Сб 26</th><td><b>18×400 м через 30 с</b> по 1:44 (4:20/км)<span class="live-tm" data-tm="sub3m"></span><span class="add"><b class="alt2">На дорожке (уклон 1%):</b> <b>10×3 мин через 45 с</b> — темп <b>4:23–4:26/км</b>, скорость <b>13,5–13,7 км/ч (13,6 км/ч)</b>, пульс до 181 <i>(либо 18×1:44 со сходом на борта ч/з 30 с при 13,8 км/ч)</i><br><b>Силовая Б</b> после бега: болгарские 3×6/нога · мост 3×8 · step-up 3×6/нога · носки сидя 3×12 · копенгагенская 3×25 с. Запас 3 повтора</span></td><td class="num">11</td></tr>
           <tr><th>Вс 27</th><td>Длительная 16 км</td><td class="num">16</td></tr>
         </table>
       </div>
@@ -1314,11 +1542,11 @@
       <div class="wkb down">
         <div class="wk-top">
           <span class="wk-n">Неделя 9</span><h3>28 декабря — 3 января</h3><span class="wk-km">74 км · 40 мин субпорога</span>
-          <p class="wk-focus">Фан-забег 1 января — контроль №1. Бежать честно, но не подводиться: это замер, а не цель. Ожидание по текущей форме — 19:15–19:30.</p>
+          <p class="wk-focus">Фан-забег 1 января — контроль №1. Бежать честно, но не подводиться. Реальное ожидание при весе ~78,5 кг — <b>19:40–20:05 по сухому</b> (по снегу ещё +30–45 с, оценивай по пульсу и раскладке).</p>
         </div>
         <table class="wk-tbl">
-          <tr><th>Пн 28</th><td>10 км легко + СБУ + <b>6×12 с в гору</b><span class="add">Спринты в максимальную гору с полным восстановлением — нейромышечная работа, не лактатная · Плавание с тренером</span></td><td class="num">10</td></tr>
-          <tr class="q"><th>Вт 29</th><td><b>5×6 мин через 60 с</b> по 4:28<span class="add"><b>Прыжки</b> до штанги: пого 2×20, прыжки вверх с резиной 3×5, snap-down 2×5 — ~55 контактов<br><b>Силовая А</b> после бега: присед 4×5 при 82% · румынская тяга 3×5 при 72% · носки стоя 4×8</span></td><td class="num">13</td></tr>
+          <tr><th>Пн 28</th><td>10 км легко + СБУ + <b>6×12 с в гору</b><span class="add">Спринты с полным отдыхом 90–120 с (в снег — на дорожке: <b>уклон 8–10%, скорость 15,5–16,5 км/ч = 3:38–3:52/км</b> со сходом на борта, либо сухая лестница) · Плавание с тренером</span></td><td class="num">10</td></tr>
+          <tr class="q"><th>Вт 29</th><td><b>5×6 мин строго через 60 с</b> по 4:34 (дорожка 1%: <b>темп 4:34–4:37/км · скорость 13,1–13,2 км/ч</b>, ЧСС до 178)<span class="live-tm" data-tm="subL"></span><span class="add"><b>Прыжки</b> до штанги: пого 2×20, прыжки вверх с резиной 3×5, snap-down 2×5 — ~55 контактов<br><b>Силовая А</b> после бега: присед 4×5 при 82% · румынская тяга 3×5 при 72% · носки стоя 4×8</span></td><td class="num">13</td></tr>
           <tr><th>Ср 30</th><td>10 км спокойно</td><td class="num">10</td></tr>
           <tr><th>Чт 31</th><td>6 км + 4×100 м</td><td class="num">6</td></tr>
           <tr class="hi"><th>Пт 1</th><td><b>Фан-забег 5 км</b><span class="add">Разминка 3 км + ускорения, заминка 3 км</span></td><td class="num">11</td></tr>
@@ -1330,15 +1558,15 @@
       <div class="wkb">
         <div class="wk-top">
           <span class="wk-n">Неделя 10</span><h3>4–10 января</h3><span class="wk-km">86 км · 92 мин субпорога</span>
-          <p class="wk-focus">Каникулы — единственная неделя без учёбы. Темпы блока B (4:25 / 4:18 / 1:40) — только если 1 января было ≤ 19:30. Иначе остаёшься на 4:28 / 4:22 / 1:42 и не переживаешь.</p>
+          <p class="wk-focus">Каникулы — неделя без учёбы. Базово идём по Блоку A (<b>4:34 / 4:27 / 1:44</b> = лента <b>13,1 / 13,5 / 13,6 км/ч</b>) со строгим отдыхом 60 с; Блок B (4:28 / 4:22 / 1:42 = 13,4 / 13,7 / 13,9 км/ч) — только если 1.01 по сухому ≤ 19:40 или вес уже ушёл к ~77 кг (сверяйся с автокалибровкой по весу выше).</p>
         </div>
         <table class="wk-tbl">
-          <tr><th>Пн 4</th><td>11 км легко + СБУ + <b>6×12 с в гору</b><span class="add">Спринты в максимальную гору с полным восстановлением — нейромышечная работа, не лактатная · Плавание с тренером</span></td><td class="num">11</td></tr>
-          <tr class="q"><th>Вт 5</th><td><b>4×8 мин через 60 с</b> по 4:25<span class="add"><b>Прыжки</b> до штанги: пого 2×20, прыжки вверх с резиной 3×5, snap-down 2×5 — ~55 контактов<br><b>Силовая А</b> после бега: присед 4×4 при 85% · румынская тяга 3×5 при 75% · носки стоя 4×6–8</span></td><td class="num">14</td></tr>
+          <tr><th>Пн 4</th><td>11 км легко + СБУ + <b>6×12 с в гору</b><span class="add">Спринты с полным отдыхом 90–120 с (в снег — на дорожке: <b>уклон 8–10%, скорость 15,5–16,5 км/ч = 3:38–3:52/км</b> со сходом на борта, либо сухая лестница) · Плавание с тренером</span></td><td class="num">11</td></tr>
+          <tr class="q"><th>Вт 5</th><td><b>4×8 мин строго через 60 с</b> по 4:34 (дорожка 1%: <b>4:34/км · 13,1–13,2 км/ч</b>; при Блоке B → <b>4:28/км · 13,4 км/ч</b>; ЧСС ≤ 178)<span class="live-tm" data-tm="subL"></span><span class="add"><b>Прыжки</b> до штанги: пого 2×20, прыжки вверх с резиной 3×5, snap-down 2×5 — ~55 контактов<br><b>Силовая А</b> после бега: присед 4×4 при 85% · румынская тяга 3×5 при 75% · носки стоя 4×6–8</span></td><td class="num">14</td></tr>
           <tr><th>Ср 6</th><td>11 км спокойно</td><td class="num">11</td></tr>
-          <tr class="q"><th>Чт 7</th><td><b>9×1000 м через 60 с</b> по 4:18</td><td class="num">14</td></tr>
+          <tr class="q"><th>Чт 7</th><td><b>9×1000 м строго через 60 с</b> по 4:27<span class="live-tm" data-tm="subM"></span><span class="add"><b class="alt2">На дорожке (уклон 1%):</b> <b>9×4:27 ч/з 60 с при 13,4–13,5 км/ч</b> (при Блоке B → 9×4:22 при <b>13,7 км/ч</b>), ЧСС ≤ 180</span></td><td class="num">14</td></tr>
           <tr><th>Пт 8</th><td>6 км трусцой + СБУ 12 мин<span class="add">Плавание утром, спокойно</span></td><td class="num">6</td></tr>
-          <tr class="q"><th>Сб 9</th><td><b>20×400 м через 30 с</b> по 1:40<span class="add"><b class="alt2">Нет манежа:</b> 11×3 мин через 45 с на дорожке, пульс до 182<br><b>Силовая Б</b> после бега: болгарские 3×6/нога · мост 3×8 · step-up 3×6/нога · носки сидя 3×12 · копенгагенская 3×25 с. Запас 3 повтора</span></td><td class="num">12</td></tr>
+          <tr class="q"><th>Сб 9</th><td><b>20×400 м через 30 с</b> по 1:43–1:44 (Блок B → 1:42)<span class="live-tm" data-tm="sub3m"></span><span class="add"><b class="alt2">На дорожке (уклон 1%):</b> <b>11×3 мин через 45 с</b> — темп <b>4:22–4:24/км · скорость 13,6–13,7 км/ч</b> (Блок B → 4:19/км · <b>13,9 км/ч</b>), пульс до 182<br><b>Силовая Б</b> после бега: болгарские 3×6/нога · мост 3×8 · step-up 3×6/нога · носки сидя 3×12 · копенгагенская 3×25 с. Запас 3 повтора</span></td><td class="num">12</td></tr>
           <tr><th>Вс 10</th><td>Длительная 18 км</td><td class="num">18</td></tr>
         </table>
       </div>
@@ -1349,12 +1577,12 @@
           <p class="wk-focus">Сессии остаются, объём внутри них падает. Прыжки становятся полноценными: восемь недель лёгкой подготовки позади, ахилл и связки готовы.</p>
         </div>
         <table class="wk-tbl">
-          <tr><th>Пн 11</th><td>9 км легко + СБУ + <b>6×12 с в гору</b><span class="add">Спринты в максимальную гору с полным восстановлением — нейромышечная работа, не лактатная · Плавание с тренером</span></td><td class="num">9</td></tr>
-          <tr class="q"><th>Вт 12</th><td><b>3×8 мин через 60 с</b> по 4:25<span class="add"><b>Силовая А парами</b> после бега, штанга → 3–4 мин → прыжки: разминка пого 2×15 · ① присед 3×4 при 82% ↔ прыжки вверх с резиной 3×5 · ② румынская тяга 2×5 при 72% ↔ в длину с места 2×5 · носки стоя 3×8. Разгрузка, ~55 контактов</span></td><td class="num">12</td></tr>
+          <tr><th>Пн 11</th><td>9 км легко + СБУ + <b>6×12 с в гору</b><span class="add">Спринты с полным отдыхом 90–120 с (в снег — на дорожке: <b>уклон 8–10%, скорость 15,5–16,5 км/ч = 3:38–3:52/км</b> со сходом на борта, либо сухая лестница) · Плавание с тренером</span></td><td class="num">9</td></tr>
+          <tr class="q"><th>Вт 12</th><td><b>3×8 мин строго через 60 с</b> по 4:33 (дорожка 1%: <b>4:33/км · 13,2 км/ч</b>; Блок B → <b>4:28/км · 13,4 км/ч</b>)<span class="live-tm" data-tm="subL"></span><span class="add"><b>Силовая А парами</b> после бега, штанга → 3–4 мин → прыжки: разминка пого 2×15 · ① присед 3×4 при 82% ↔ прыжки вверх с резиной 3×5 · ② румынская тяга 2×5 при 72% ↔ в длину с места 2×5 · носки стоя 3×8. Разгрузка, ~55 контактов</span></td><td class="num">12</td></tr>
           <tr><th>Ср 13</th><td>10 км спокойно</td><td class="num">10</td></tr>
-          <tr class="q"><th>Чт 14</th><td><b>6×1000 м через 60 с</b> по 4:18</td><td class="num">12</td></tr>
+          <tr class="q"><th>Чт 14</th><td><b>6×1000 м строго через 60 с</b> по 4:26<span class="live-tm" data-tm="subM"></span><span class="add"><b class="alt2">На дорожке (уклон 1%):</b> <b>6×4:26 ч/з 60 с при 13,5 км/ч</b> (Блок B → 6×4:22 при <b>13,7 км/ч</b>)</span></td><td class="num">12</td></tr>
           <tr><th>Пт 15</th><td>5 км трусцой<span class="add">Плавание утром, спокойно</span></td><td class="num">5</td></tr>
-          <tr class="q"><th>Сб 16</th><td><b>15×400 м через 30 с</b> по 1:40<span class="add"><b class="alt2">Нет манежа:</b> 8×3 мин через 45 с на дорожке, пульс до 182<br><b>Силовая Б</b> после бега: болгарские 2×6/нога · мост 2×8 · носки сидя 2×12 · копенгагенская 2×20 с. Разгрузка</span></td><td class="num">10</td></tr>
+          <tr class="q"><th>Сб 16</th><td><b>15×400 м через 30 с</b> по 1:43 (Блок B → 1:42)<span class="live-tm" data-tm="sub3m"></span><span class="add"><b class="alt2">На дорожке (уклон 1%):</b> <b>8×3 мин через 45 с</b> — темп <b>4:21–4:23/км · скорость 13,7–13,8 км/ч</b> (Блок B → 4:19/км · <b>13,9 км/ч</b>), пульс до 182<br><b>Силовая Б</b> после бега: болгарские 2×6/нога · мост 2×8 · носки сидя 2×12 · копенгагенская 2×20 с. Разгрузка</span></td><td class="num">10</td></tr>
           <tr><th>Вс 17</th><td>Длительная 14 км</td><td class="num">14</td></tr>
         </table>
       </div>
@@ -1365,12 +1593,12 @@
           <p class="wk-focus">Десятиминутные отрезки — самый длинный формат зимы и самый полезный для порога.</p>
         </div>
         <table class="wk-tbl">
-          <tr><th>Пн 18</th><td>11 км легко + СБУ + <b>6×12 с в гору</b><span class="add">Спринты в максимальную гору с полным восстановлением — нейромышечная работа, не лактатная · Плавание с тренером</span></td><td class="num">11</td></tr>
-          <tr class="q"><th>Вт 19</th><td><b>3×10 мин через 90 с</b> по 4:25<span class="add"><b>Силовая А парами</b> после бега, штанга → 3–4 мин → прыжки: разминка пого 2×15 · ① присед 4×4 при 87% ↔ серийные прыжки 4×5 · ② румынская тяга 3×4 при 78% ↔ многоскоки 3×15 м · носки стоя 4×6. ~70 контактов</span></td><td class="num">14</td></tr>
+          <tr><th>Пн 18</th><td>11 км легко + СБУ + <b>6×12 с в гору</b><span class="add">Спринты с полным отдыхом 90–120 с (в снег — на дорожке: <b>уклон 8–10%, скорость 15,5–16,5 км/ч = 3:38–3:52/км</b> со сходом на борта, либо сухая лестница) · Плавание с тренером</span></td><td class="num">11</td></tr>
+          <tr class="q"><th>Вт 19</th><td><b>3×10 мин через 90 с</b> по 4:32–4:34 (дорожка 1%: <b>4:32–4:34/км · 13,2–13,3 км/ч</b>; Блок B → <b>4:28/км · 13,4 км/ч</b>; ЧСС 173–178)<span class="live-tm" data-tm="subL"></span><span class="add"><b>Силовая А парами</b> после бега, штанга → 3–4 мин → прыжки: разминка пого 2×15 · ① присед 4×4 при 87% ↔ серийные прыжки 4×5 · ② румынская тяга 3×4 при 78% ↔ многоскоки 3×15 м · носки стоя 4×6. ~70 контактов</span></td><td class="num">14</td></tr>
           <tr><th>Ср 20</th><td>11 км спокойно</td><td class="num">11</td></tr>
-          <tr class="q"><th>Чт 21</th><td><b>9×1000 м через 60 с</b> по 4:18</td><td class="num">15</td></tr>
+          <tr class="q"><th>Чт 21</th><td><b>9×1000 м строго через 60 с</b> по 4:25–4:26<span class="live-tm" data-tm="subM"></span><span class="add"><b class="alt2">На дорожке (уклон 1%):</b> <b>9×4:25 ч/з 60 с при 13,5–13,6 км/ч</b> (Блок B → 9×4:22 при <b>13,7 км/ч</b>)</span></td><td class="num">15</td></tr>
           <tr><th>Пт 22</th><td>7 км трусцой + СБУ 12 мин<span class="add">Плавание утром, спокойно</span></td><td class="num">7</td></tr>
-          <tr class="q"><th>Сб 23</th><td><b>20×400 м через 30 с</b> по 1:40<span class="add"><b class="alt2">Нет манежа:</b> 11×3 мин через 45 с на дорожке, пульс до 182<br><b>Силовая Б</b> после бега: болгарские 3×6/нога · мост 3×8 · step-up 3×6/нога · носки сидя 3×12 · копенгагенская 3×25 с. Запас 3 повтора</span></td><td class="num">12</td></tr>
+          <tr class="q"><th>Сб 23</th><td><b>20×400 м через 30 с</b> по 1:42–1:43 (Блок B → 1:41–1:42)<span class="live-tm" data-tm="sub3m"></span><span class="add"><b class="alt2">На дорожке (уклон 1%):</b> <b>11×3 мин через 45 с</b> — темп <b>4:20–4:23/км · скорость 13,7–13,8 км/ч</b> (Блок B → 4:19/км · <b>13,9 км/ч</b>), пульс до 182<br><b>Силовая Б</b> после бега: болгарские 3×6/нога · мост 3×8 · step-up 3×6/нога · носки сидя 3×12 · копенгагенская 3×25 с. Запас 3 повтора</span></td><td class="num">12</td></tr>
           <tr><th>Вс 24</th><td>Длительная 18 км</td><td class="num">18</td></tr>
         </table>
       </div>
@@ -1381,12 +1609,12 @@
           <p class="wk-focus">Во вторник — эталонная сессия №2: 4×8 минут на том же пульсе, что 15 декабря. Разница в темпе — первый честный ответ, растёт ли порог.</p>
         </div>
         <table class="wk-tbl">
-          <tr><th>Пн 25</th><td>11 км легко + СБУ + <b>6×12 с в гору</b><span class="add">Спринты в максимальную гору с полным восстановлением — нейромышечная работа, не лактатная · Плавание с тренером</span></td><td class="num">11</td></tr>
-          <tr class="q"><th>Вт 26</th><td><b>4×8 мин через 60 с</b> на пульсе ~176, ориентир 4:25<span class="add">Эталонная сессия №2 — тот же формат и пульс, что 15 декабря<br><b>Силовая А парами</b> после бега, штанга → 3–4 мин → прыжки: разминка пого 2×15 · ① присед 4×3 при 88% ↔ серийные прыжки 4×5 · ② румынская тяга 3×4 при 78% ↔ многоскоки 3×15 м · носки стоя 4×6. ~70 контактов</span></td><td class="num">15</td></tr>
+          <tr><th>Пн 25</th><td>11 км легко + СБУ + <b>6×12 с в гору</b><span class="add">Спринты с полным отдыхом 90–120 с (в снег — на дорожке: <b>уклон 8–10%, скорость 15,5–16,5 км/ч = 3:38–3:52/км</b> со сходом на борта, либо сухая лестница) · Плавание с тренером</span></td><td class="num">11</td></tr>
+          <tr class="q"><th>Вт 26</th><td><b>4×8 мин СТРОГО через 60 с</b> на пульсе ~176, ориентир 4:28–4:30 (дорожка 1%: <b>13,3–13,4 км/ч</b>)<span class="live-tm" data-tm="subL"></span><span class="add">Эталонная сессия №2 — проверка роста ПАНО (при ~77 кг здесь открывается полный Блок B: 4:28 / 4:22 / 1:42 = 13,4 / 13,7 / 13,9 км/ч)<br><b>Силовая А парами</b> после бега, штанга → 3–4 мин → прыжки: разминка пого 2×15 · ① присед 4×3 при 88% ↔ серийные прыжки 4×5 · ② румынская тяга 3×4 при 78% ↔ многоскоки 3×15 м · носки стоя 4×6. ~70 контактов</span></td><td class="num">15</td></tr>
           <tr><th>Ср 27</th><td>12 км спокойно</td><td class="num">12</td></tr>
-          <tr class="q"><th>Чт 28</th><td><b>10×1000 м через 60 с</b> по 4:18</td><td class="num">15</td></tr>
+          <tr class="q"><th>Чт 28</th><td><b>10×1000 м строго через 60 с</b> по 4:22 (Блок B)<span class="live-tm" data-tm="subM"></span><span class="add"><b class="alt2">На дорожке (уклон 1%):</b> <b>10×4:22 ч/з 60 с — темп 4:22/км, скорость 13,7 км/ч</b>, ЧСС ≤ 180</span></td><td class="num">15</td></tr>
           <tr><th>Пт 29</th><td>8 км трусцой + СБУ 12 мин<span class="add">Плавание утром, спокойно</span></td><td class="num">8</td></tr>
-          <tr class="q"><th>Сб 30</th><td><b>22×400 м через 30 с</b> по 1:40<span class="add"><b class="alt2">Нет манежа:</b> 12×3 мин через 45 с на дорожке, пульс до 182<br><b>Силовая Б</b> после бега: болгарские 3×6/нога · мост 3×8 · step-up 3×6/нога · носки сидя 3×12 · копенгагенская 3×25 с. Запас 3 повтора</span></td><td class="num">12</td></tr>
+          <tr class="q"><th>Сб 30</th><td><b>22×400 м через 30 с</b> по 1:41–1:42 (Блок B)<span class="live-tm" data-tm="sub3m"></span><span class="add"><b class="alt2">На дорожке (уклон 1%):</b> <b>12×3 мин через 45 с</b> — темп <b>4:18–4:20/км, скорость 13,8–13,9 км/ч</b>, пульс до 182<br><b>Силовая Б</b> после бега: болгарские 3×6/нога · мост 3×8 · step-up 3×6/нога · носки сидя 3×12 · копенгагенская 3×25 с. Запас 3 повтора</span></td><td class="num">12</td></tr>
           <tr><th>Вс 31</th><td>Длительная 18 км</td><td class="num">18</td></tr>
         </table>
       </div>
@@ -1397,12 +1625,12 @@
           <p class="wk-focus">Самая большая неделя цикла. Дальше объём только снижается — дело сделано.</p>
         </div>
         <table class="wk-tbl">
-          <tr><th>Пн 1</th><td>13 км легко + СБУ + <b>6×12 с в гору</b><span class="add">Спринты в максимальную гору с полным восстановлением — нейромышечная работа, не лактатная · Плавание с тренером</span></td><td class="num">13</td></tr>
-          <tr class="q"><th>Вт 2</th><td><b>4×10 мин через 90 с</b> по 4:25<span class="add"><b>Силовая А парами</b> после бега, штанга → 3–4 мин → прыжки: разминка пого 2×15 · ① присед 4×3 при 88–90% ↔ серийные прыжки 4×6 · ② румынская тяга 3×4 при 80% ↔ многоскоки 3×20 м · носки стоя 4×6. ~80 контактов</span></td><td class="num">15</td></tr>
+          <tr><th>Пн 1</th><td>13 км легко + СБУ + <b>6×12 с в гору</b><span class="add">Спринты с полным отдыхом 90–120 с (в снег — на дорожке: <b>уклон 8–10%, скорость 15,5–16,5 км/ч = 3:38–3:52/км</b> со сходом на борта, либо сухая лестница) · Плавание с тренером</span></td><td class="num">13</td></tr>
+          <tr class="q"><th>Вт 2</th><td><b>4×10 мин через 90 с</b> по 4:28 (дорожка 1%: <b>темп 4:28/км · скорость 13,4 км/ч</b>, Блок B, ЧСС ≤ 178)<span class="live-tm" data-tm="subL"></span><span class="add"><b>Силовая А парами</b> после бега, штанга → 3–4 мин → прыжки: разминка пого 2×15 · ① присед 4×3 при 88–90% ↔ серийные прыжки 4×6 · ② румынская тяга 3×4 при 80% ↔ многоскоки 3×20 м · носки стоя 4×6. ~80 контактов</span></td><td class="num">15</td></tr>
           <tr><th>Ср 3</th><td>12 км спокойно</td><td class="num">12</td></tr>
-          <tr class="q"><th>Чт 4</th><td><b>10×1000 м через 60 с</b> по 4:18</td><td class="num">15</td></tr>
+          <tr class="q"><th>Чт 4</th><td><b>10×1000 м строго через 60 с</b> по 4:22<span class="live-tm" data-tm="subM"></span><span class="add"><b class="alt2">На дорожке (уклон 1%):</b> <b>10×4:22 ч/з 60 с — темп 4:22/км, скорость 13,7 км/ч</b></span></td><td class="num">15</td></tr>
           <tr><th>Пт 5</th><td>8 км трусцой + СБУ 12 мин<span class="add">Плавание утром, спокойно</span></td><td class="num">8</td></tr>
-          <tr class="q"><th>Сб 6</th><td><b>22×400 м через 30 с</b> по 1:40<span class="add"><b class="alt2">Нет манежа:</b> 12×3 мин через 45 с на дорожке, пульс до 182<br><b>Силовая Б</b> после бега: болгарские 2×6/нога · мост 3×8 · step-up 3×6/нога · носки сидя 3×12 · копенгагенская 3×25 с</span></td><td class="num">13</td></tr>
+          <tr class="q"><th>Сб 6</th><td><b>22×400 м через 30 с</b> по 1:41–1:42<span class="live-tm" data-tm="sub3m"></span><span class="add"><b class="alt2">На дорожке (уклон 1%):</b> <b>12×3 мин через 45 с</b> — темп <b>4:18–4:20/км, скорость 13,8–13,9 км/ч</b>, пульс до 182<br><b>Силовая Б</b> после бега: болгарские 2×6/нога · мост 3×8 · step-up 3×6/нога · носки сидя 3×12 · копенгагенская 3×25 с</span></td><td class="num">13</td></tr>
           <tr><th>Вс 7</th><td>Длительная 18 км</td><td class="num">18</td></tr>
         </table>
       </div>
@@ -1413,12 +1641,12 @@
           <p class="wk-focus">Глубокая разгрузка перед конверсией. Ноги должны стать лёгкими — им предстоит вспомнить скорость. Если старт кубка выпадет на воскресенье 14-го — длительная переезжает на субботу, 12 км.</p>
         </div>
         <table class="wk-tbl">
-          <tr><th>Пн 8</th><td>9 км легко + СБУ + <b>6×12 с в гору</b><span class="add">Спринты в максимальную гору с полным восстановлением — нейромышечная работа, не лактатная · Плавание с тренером</span></td><td class="num">9</td></tr>
-          <tr class="q"><th>Вт 9</th><td><b>3×8 мин через 60 с</b> по 4:25<span class="add"><b>Силовая А</b> после бега: присед 3×3 при 80% · румынская тяга 2×4 при 72% · носки стоя 3×6. Без прыжков</span></td><td class="num">12</td></tr>
+          <tr><th>Пн 8</th><td>9 км легко + СБУ + <b>6×12 с в гору</b><span class="add">Спринты с полным отдыхом 90–120 с (в снег — на дорожке: <b>уклон 8–10%, скорость 15,5–16,5 км/ч = 3:38–3:52/км</b> со сходом на борта, либо сухая лестница) · Плавание с тренером</span></td><td class="num">9</td></tr>
+          <tr class="q"><th>Вт 9</th><td><b>3×8 мин строго через 60 с</b> по 4:28 (дорожка 1%: <b>темп 4:28/км · скорость 13,4 км/ч</b>)<span class="live-tm" data-tm="subL"></span><span class="add"><b>Силовая А</b> после бега: присед 3×3 при 80% · румынская тяга 2×4 при 72% · носки стоя 3×6. Без прыжков</span></td><td class="num">12</td></tr>
           <tr><th>Ср 10</th><td>10 км спокойно</td><td class="num">10</td></tr>
-          <tr class="q"><th>Чт 11</th><td><b>6×1000 м через 60 с</b> по 4:18</td><td class="num">12</td></tr>
+          <tr class="q"><th>Чт 11</th><td><b>6×1000 м строго через 60 с</b> по 4:22<span class="live-tm" data-tm="subM"></span><span class="add"><b class="alt2">На дорожке (уклон 1%):</b> <b>6×4:22 ч/з 60 с — темп 4:22/км, скорость 13,7 км/ч</b></span></td><td class="num">12</td></tr>
           <tr><th>Пт 12</th><td>5 км трусцой + 5×100 м<span class="add">Плавание утром, спокойно</span></td><td class="num">5</td></tr>
-          <tr><th>Сб 13</th><td>10 км легко + 6×150 м бодро<span class="add">Первое касание быстрого темпа<br><b class="alt2">Нет манежа:</b> 6×150 м на улице или 6×30 с бодро на дорожке<br><b class="alt">Либо старт:</b> 2-й этап Студенческого кубка БС, манеж МГСУ — <b>800 м</b> за 2:55–3:00 или этап эстафеты. Трусцой добрать до 10 км</span></td><td class="num">10</td></tr>
+          <tr><th>Сб 13</th><td>10 км легко + 6×150 м бодро<span class="add">Первое касание быстрого темпа<br><b class="alt2">Нет манежа:</b> 6×150 м по расчищенному или на дорожке (1%): <b>6×30 с ч/з 90 с при 16,0–16,4 км/ч (3:40–3:45/км)</b><br><b class="alt">Либо старт:</b> 2-й этап Студенческого кубка БС, манеж МГСУ — <b>800 м</b> за 2:55–3:00 или этап эстафеты. Трусцой добрать до 10 км</span></td><td class="num">10</td></tr>
           <tr><th>Вс 14</th><td>Длительная 14 км</td><td class="num">14</td></tr>
         </table>
       </div>
@@ -1428,15 +1656,15 @@
       <div class="wkb">
         <div class="wk-top">
           <span class="wk-n">Неделя 16</span><h3>15–21 февраля</h3><span class="wk-km">82 км</span>
-          <p class="wk-focus">Первая работа выше порога за всю зиму. Тест 3 км в субботу — контроль №2, ожидание 10:55–11:05.</p>
+          <p class="wk-focus">Первая работа выше порога за всю зиму. Тест 3 км в субботу — контроль №2, честное ожидание при ~75,8 кг: <b>10:58–11:08</b>.</p>
         </div>
         <table class="wk-tbl">
-          <tr><th>Пн 15</th><td>11 км легко + СБУ + <b>6×12 с в гору</b><span class="add">Спринты в максимальную гору с полным восстановлением — нейромышечная работа, не лактатная · Плавание с тренером</span></td><td class="num">11</td></tr>
-          <tr class="q"><th>Вт 16</th><td><b>4×8 мин через 60 с</b> по 4:25<span class="add"><b>Силовая А парами</b> после бега, штанга → 3–4 мин → прыжки: разминка пого 2×15 · ① присед 1×3 при 85%, потом 3×3 при 72% взрывом ↔ серийные прыжки после каждого подхода, 4×6 · ② выпрыгивания с трэп-грифом 3×4 ↔ на одной ноге 3×5/нога · румынская тяга 2×5 при 70% · носки стоя 3×8. ~80 контактов</span></td><td class="num">14</td></tr>
+          <tr><th>Пн 15</th><td>11 км легко + СБУ + <b>6×12 с в гору</b><span class="add">Спринты с полным отдыхом 90–120 с (в снег — на дорожке: <b>уклон 8–10%, скорость 15,5–16,5 км/ч = 3:38–3:52/км</b> со сходом на борта, либо сухая лестница) · Плавание с тренером</span></td><td class="num">11</td></tr>
+          <tr class="q"><th>Вт 16</th><td><b>4×8 мин строго через 60 с</b> по 4:26–4:28 (дорожка 1%: <b>4:26–4:28/км · 13,4–13,5 км/ч</b>)<span class="live-tm" data-tm="subL"></span><span class="add"><b>Силовая А парами</b> после бега, штанга → 3–4 мин → прыжки: разминка пого 2×15 · ① присед 1×3 при 85%, потом 3×3 при 72% взрывом ↔ серийные прыжки после каждого подхода, 4×6 · ② выпрыгивания с трэп-грифом 3×4 ↔ на одной ноге 3×5/нога · румынская тяга 2×5 при 70% · носки стоя 3×8. ~80 контактов</span></td><td class="num">14</td></tr>
           <tr><th>Ср 17</th><td>11 км спокойно</td><td class="num">11</td></tr>
-          <tr class="hi"><th>Чт 18</th><td><b>5×3 мин через 2 мин</b> по 3:56<span class="add">Дыхание тяжёлое, но не до отказа. Последний отрезок не медленнее первого</span></td><td class="num">12</td></tr>
+          <tr class="hi"><th>Чт 18</th><td><b>5×3 мин через 2 мин</b> по 3:58–4:00 (дорожка 1%: <b>темп 3:58–4:00/км · скорость 15,0–15,1 км/ч</b>)<span class="live-tm" data-tm="vo2"></span><span class="add">Дыхание тяжёлое, но не до отказа. Последний отрезок не медленнее первого</span></td><td class="num">12</td></tr>
           <tr><th>Пт 19</th><td>6 км трусцой<span class="add">Плавание утром, спокойно</span></td><td class="num">6</td></tr>
-          <tr class="hi"><th>Сб 20</th><td><b>Тест 3 км в манеже</b><span class="add">Разминка 3 км + ускорения, заминка 3 км<br><b class="alt2">Нет манежа:</b> расчищенный стадион или дорожка с уклоном 1%. Результат с дорожки — только ориентир: решение о блоке C тогда принимай по пульсу на субпороговых сессиях</span></td><td class="num">10</td></tr>
+          <tr class="hi"><th>Сб 20</th><td><b>Тест 3 км в манеже</b><span class="add">Разминка 3 км + ускорения, заминка 3 км<br><b class="alt2">Нет манежа:</b> расчищенный стадион или дорожка с уклоном 1% (старт 3 км на ленте с <b>16,2–16,4 км/ч = 3:40–3:42/км</b>). Результат с дорожки — только ориентир: решение о блоке C тогда принимай по пульсу на субпороговых сессиях</span></td><td class="num">10</td></tr>
           <tr><th>Вс 21</th><td>Длительная 18 км</td><td class="num">18</td></tr>
         </table>
       </div>
@@ -1444,15 +1672,15 @@
       <div class="wkb">
         <div class="wk-top">
           <span class="wk-n">Неделя 17</span><h3>22–28 февраля</h3><span class="wk-km">90 км</span>
-          <p class="wk-focus">Темпы блока C (4:22 / 1:38) — только если тест 20 февраля ≤ 11:05. Иначе остаются темпы блока B. Отрезки по 800 — ближе всего к гоночному темпу трёшки.</p>
+          <p class="wk-focus">Темпы блока C (<b>4:22 / 4:15 / 1:39</b> = дорожка <b>13,7 / 14,1 / 14,2 км/ч</b>) — если тест 20 февраля ≤ 11:05–11:08 (вес ~75,5 кг). Иначе остаются темпы блока B (4:28 / 13,4 км/ч).</p>
         </div>
         <table class="wk-tbl">
-          <tr><th>Пн 22</th><td>11 км легко + СБУ + <b>6×12 с в гору</b><span class="add">Спринты в максимальную гору с полным восстановлением — нейромышечная работа, не лактатная · Плавание с тренером</span></td><td class="num">11</td></tr>
-          <tr class="q"><th>Вт 23</th><td><b>4×8 мин через 60 с</b> по 4:22<span class="add"><b>Силовая А парами</b> после бега, штанга → 3–4 мин → прыжки: разминка пого 1×15 · ① присед 1×3 при 87%, потом 3×3 при 75% взрывом ↔ в глубину с 30–40 см после каждого подхода, 4×4 · ② выпрыгивания 3×4 ↔ на одной ноге 3×6/нога · ③ румынская тяга 2×5 при 70% ↔ вперёд с резиной на поясе 2×5 · носки стоя 3×8. ~75 контактов</span></td><td class="num">15</td></tr>
+          <tr><th>Пн 22</th><td>11 км легко + СБУ + <b>6×12 с в гору</b><span class="add">Спринты с полным отдыхом 90–120 с (в снег — на дорожке: <b>уклон 8–10%, скорость 15,5–16,5 км/ч = 3:38–3:52/км</b> со сходом на борта, либо сухая лестница) · Плавание с тренером</span></td><td class="num">11</td></tr>
+          <tr class="q"><th>Вт 23</th><td><b>4×8 мин строго через 60 с</b> по 4:22 (дорожка 1%: <b>темп 4:22/км · скорость 13,7 км/ч</b>)<span class="live-tm" data-tm="subL"></span><span class="add"><b>Силовая А парами</b> после бега, штанга → 3–4 мин → прыжки: разминка пого 1×15 · ① присед 1×3 при 87%, потом 3×3 при 75% взрывом ↔ в глубину с 30–40 см после каждого подхода, 4×4 · ② выпрыгивания 3×4 ↔ на одной ноге 3×6/нога · ③ румынская тяга 2×5 при 70% ↔ вперёд с резиной на поясе 2×5 · носки стоя 3×8. ~75 контактов</span></td><td class="num">15</td></tr>
           <tr><th>Ср 24</th><td>12 км спокойно</td><td class="num">12</td></tr>
-          <tr class="hi"><th>Чт 25</th><td><b>6×800 м через 90 с</b> по 3:54</td><td class="num">14</td></tr>
+          <tr class="hi"><th>Чт 25</th><td><b>6×800 м через 90 с</b> по 3:55–3:57/км (3:08–3:10)<span class="live-tm" data-tm="vo2"></span><span class="add"><b class="alt2">На дорожке (уклон 1%):</b> <b>6×3:09 ч/з 90 с — темп 3:56/км, скорость 15,2–15,3 км/ч</b></span></td><td class="num">14</td></tr>
           <tr><th>Пт 26</th><td>8 км трусцой + СБУ 12 мин<span class="add">Плавание утром, спокойно</span></td><td class="num">8</td></tr>
-          <tr class="q"><th>Сб 27</th><td><b>18×400 м через 30 с</b> по 1:38<span class="add"><b class="alt2">Нет манежа:</b> 10×3 мин через 45 с на дорожке, пульс до 182</span></td><td class="num">12</td></tr>
+          <tr class="q"><th>Сб 27</th><td><b>18×400 м через 30 с</b> по 1:39–1:40 (Блок B: 1:42)<span class="live-tm" data-tm="sub3m"></span><span class="add"><b class="alt2">На дорожке (уклон 1%):</b> <b>10×3 мин через 45 с</b> — темп <b>4:13–4:15/км, скорость 14,1–14,2 км/ч</b> (при Блоке B: 4:19 · 13,9 км/ч), пульс до 182</span></td><td class="num">12</td></tr>
           <tr><th>Вс 28</th><td>Длительная 18 км</td><td class="num">18</td></tr>
         </table>
       </div>
@@ -1463,12 +1691,12 @@
           <p class="wk-focus">Интенсивность сохраняется, объём падает — так усваивается предыдущий блок. Клубный чемпионат в Туле 5–8 марта: если твой забег 7-го или 8-го — суббота становится 6 км трусцой, длительная переезжает на день после старта.</p>
         </div>
         <table class="wk-tbl">
-          <tr><th>Пн 1</th><td>10 км легко + СБУ + <b>6×12 с в гору</b><span class="add">Спринты в максимальную гору с полным восстановлением — нейромышечная работа, не лактатная · Плавание с тренером</span></td><td class="num">10</td></tr>
-          <tr class="q"><th>Вт 2</th><td><b>3×8 мин через 60 с</b> по 4:22<span class="add"><b>Силовая А парами</b> после бега, штанга → 3–4 мин → прыжки: разминка пого 2×15 · ① присед 3×3 при 70% взрывом ↔ серийные прыжки 3×4 · выпрыгивания 2×4 · носки стоя 2×8. Разгрузка, ~45 контактов</span></td><td class="num">12</td></tr>
+          <tr><th>Пн 1</th><td>10 км легко + СБУ + <b>6×12 с в гору</b><span class="add">Спринты с полным отдыхом 90–120 с (в снег — на дорожке: <b>уклон 8–10%, скорость 15,5–16,5 км/ч = 3:38–3:52/км</b> со сходом на борта, либо сухая лестница) · Плавание с тренером</span></td><td class="num">10</td></tr>
+          <tr class="q"><th>Вт 2</th><td><b>3×8 мин строго через 60 с</b> по 4:22 (дорожка 1%: <b>4:22/км · 13,7 км/ч</b>)<span class="live-tm" data-tm="subL"></span><span class="add"><b>Силовая А парами</b> после бега, штанга → 3–4 мин → прыжки: разминка пого 2×15 · ① присед 3×3 при 70% взрывом ↔ серийные прыжки 3×4 · выпрыгивания 2×4 · носки стоя 2×8. Разгрузка, ~45 контактов</span></td><td class="num">12</td></tr>
           <tr><th>Ср 3</th><td>10 км спокойно</td><td class="num">10</td></tr>
-          <tr class="hi"><th>Чт 4</th><td><b>5×3 мин через 2 мин</b> по 3:54<span class="add">Если в субботу старт в Туле — только 3×3</span></td><td class="num">12</td></tr>
+          <tr class="hi"><th>Чт 4</th><td><b>5×3 мин через 2 мин</b> по 3:55–3:56 (дорожка 1%: <b>темп 3:55/км · скорость 15,2–15,3 км/ч</b>)<span class="live-tm" data-tm="vo2"></span><span class="add">Если в субботу старт в Туле — только 3×3</span></td><td class="num">12</td></tr>
           <tr><th>Пт 5</th><td>6 км трусцой<span class="add">Плавание утром, спокойно</span></td><td class="num">6</td></tr>
-          <tr class="q"><th>Сб 6</th><td><b>12×400 м через 30 с</b> по 1:38<span class="add"><b class="alt2">Нет манежа:</b> 7×3 мин через 45 с на дорожке, пульс до 182<br><b class="alt">Либо старт:</b> Клубный студенческий чемпионат, Тула — <b>3000 м</b> по 4:00–4:05/км</span></td><td class="num">10</td></tr>
+          <tr class="q"><th>Сб 6</th><td><b>12×400 м через 30 с</b> по 1:39–1:40<span class="live-tm" data-tm="sub3m"></span><span class="add"><b class="alt2">На дорожке (уклон 1%):</b> <b>7×3 мин через 45 с</b> — темп <b>4:13–4:15/км, скорость 14,1–14,2 км/ч</b>, пульс до 182<br><b class="alt">Либо старт:</b> Клубный студенческий чемпионат, Тула — <b>3000 м</b> по 4:00–4:05/км</span></td><td class="num">10</td></tr>
           <tr><th>Вс 7</th><td>Длительная 16 км</td><td class="num">16</td></tr>
         </table>
       </div>
@@ -1479,12 +1707,12 @@
           <p class="wk-focus">Самая острая неделя цикла. Шестисотки — уже быстрее гоночного темпа пятёрки.</p>
         </div>
         <table class="wk-tbl">
-          <tr><th>Пн 8</th><td>11 км легко + СБУ + <b>6×12 с в гору</b><span class="add">Спринты в максимальную гору с полным восстановлением — нейромышечная работа, не лактатная · Плавание с тренером</span></td><td class="num">11</td></tr>
-          <tr class="q"><th>Вт 9</th><td><b>3×10 мин через 90 с</b> по 4:22<span class="add"><b>Силовая А парами</b> после бега, штанга → 3–4 мин → прыжки: разминка пого 1×15 · ① присед 1×2 при 88%, потом 3×3 при 75% взрывом ↔ в глубину с 30–40 см после каждого подхода, 4×4 · ② выпрыгивания 3×4 ↔ на одной ноге 3×6/нога · ③ румынская тяга 2×5 при 70% ↔ вперёд с резиной на поясе 2×5 · носки стоя 3×8. ~75 контактов</span></td><td class="num">15</td></tr>
+          <tr><th>Пн 8</th><td>11 км легко + СБУ + <b>6×12 с в гору</b><span class="add">Спринты с полным отдыхом 90–120 с (в снег — на дорожке: <b>уклон 8–10%, скорость 15,5–16,5 км/ч = 3:38–3:52/км</b> со сходом на борта, либо сухая лестница) · Плавание с тренером</span></td><td class="num">11</td></tr>
+          <tr class="q"><th>Вт 9</th><td><b>3×10 мин через 90 с</b> по 4:22 (дорожка 1%: <b>4:22/км · 13,7 км/ч</b>)<span class="live-tm" data-tm="subL"></span><span class="add"><b>Силовая А парами</b> после бега, штанга → 3–4 мин → прыжки: разминка пого 1×15 · ① присед 1×2 при 88%, потом 3×3 при 75% взрывом ↔ в глубину с 30–40 см после каждого подхода, 4×4 · ② выпрыгивания 3×4 ↔ на одной ноге 3×6/нога · ③ румынская тяга 2×5 при 70% ↔ вперёд с резиной на поясе 2×5 · носки стоя 3×8. ~75 контактов</span></td><td class="num">15</td></tr>
           <tr><th>Ср 10</th><td>11 км спокойно</td><td class="num">11</td></tr>
-          <tr class="hi"><th>Чт 11</th><td><b>8×600 м через 2 мин</b> по 3:50</td><td class="num">14</td></tr>
+          <tr class="hi"><th>Чт 11</th><td><b>8×600 м через 2 мин</b> по 3:52–3:54/км (2:19–2:20)<span class="live-tm" data-tm="vo2"></span><span class="add"><b class="alt2">На дорожке (уклон 1%):</b> <b>8×2:20 ч/з 2 мин — темп 3:53/км, скорость 15,4–15,5 км/ч</b></span></td><td class="num">14</td></tr>
           <tr><th>Пт 12</th><td>7 км трусцой + СБУ 12 мин<span class="add">Плавание утром, спокойно</span></td><td class="num">7</td></tr>
-          <tr class="q"><th>Сб 13</th><td><b>18×400 м через 30 с</b> по 1:38<span class="add"><b class="alt2">Нет манежа:</b> 10×3 мин через 45 с на дорожке, пульс до 182</span></td><td class="num">12</td></tr>
+          <tr class="q"><th>Сб 13</th><td><b>18×400 м через 30 с</b> по 1:39<span class="live-tm" data-tm="sub3m"></span><span class="add"><b class="alt2">На дорожке (уклон 1%):</b> <b>10×3 мин через 45 с</b> — темп <b>4:13/км, скорость 14,2 км/ч</b>, пульс до 182</span></td><td class="num">12</td></tr>
           <tr><th>Вс 14</th><td>Длительная 18 км</td><td class="num">18</td></tr>
         </table>
       </div>
@@ -1495,12 +1723,12 @@
           <p class="wk-focus">Километровые отрезки в гоночном темпе пятёрки — репетиция перед тестом.</p>
         </div>
         <table class="wk-tbl">
-          <tr><th>Пн 15</th><td>10 км легко + СБУ + <b>6×12 с в гору</b><span class="add">Спринты в максимальную гору с полным восстановлением — нейромышечная работа, не лактатная · Плавание с тренером</span></td><td class="num">10</td></tr>
-          <tr class="q"><th>Вт 16</th><td><b>4×8 мин через 60 с</b> по 4:22<span class="add"><b>Силовая А парами</b> после бега, штанга → 3–4 мин → прыжки: разминка пого 1×15 · ① присед 3×3 при 75% взрывом ↔ серийные прыжки 3×5 · носки стоя 3×8. ~30 контактов</span></td><td class="num">14</td></tr>
+          <tr><th>Пн 15</th><td>10 км легко + СБУ + <b>6×12 с в гору</b><span class="add">Спринты с полным отдыхом 90–120 с (в снег — на дорожке: <b>уклон 8–10%, скорость 15,5–16,5 км/ч = 3:38–3:52/км</b> со сходом на борта, либо сухая лестница) · Плавание с тренером</span></td><td class="num">10</td></tr>
+          <tr class="q"><th>Вт 16</th><td><b>4×8 мин строго через 60 с</b> по 4:22 (дорожка 1%: <b>4:22/км · 13,7 км/ч</b>)<span class="live-tm" data-tm="subL"></span><span class="add"><b>Силовая А парами</b> после бега, штанга → 3–4 мин → прыжки: разминка пого 1×15 · ① присед 3×3 при 75% взрывом ↔ серийные прыжки 3×5 · носки стоя 3×8. ~30 контактов</span></td><td class="num">14</td></tr>
           <tr><th>Ср 17</th><td>11 км спокойно</td><td class="num">11</td></tr>
-          <tr class="hi"><th>Чт 18</th><td><b>5×1000 м через 2:30</b> по 3:52</td><td class="num">14</td></tr>
+          <tr class="hi"><th>Чт 18</th><td><b>5×1000 м через 2:30</b> по 3:52–3:54<span class="live-tm" data-tm="vo2"></span><span class="add"><b class="alt2">На дорожке (уклон 1%):</b> <b>5×3:53 ч/з 2:30 — темп 3:53/км, скорость 15,4–15,5 км/ч</b></span></td><td class="num">14</td></tr>
           <tr><th>Пт 19</th><td>6 км трусцой + СБУ 12 мин<span class="add">Плавание утром, спокойно</span></td><td class="num">6</td></tr>
-          <tr class="q"><th>Сб 20</th><td><b>16×400 м через 30 с</b> по 1:38<span class="add"><b class="alt2">Нет манежа:</b> 9×3 мин через 45 с на дорожке, пульс до 182</span></td><td class="num">12</td></tr>
+          <tr class="q"><th>Сб 20</th><td><b>16×400 м через 30 с</b> по 1:39<span class="live-tm" data-tm="sub3m"></span><span class="add"><b class="alt2">На дорожке (уклон 1%):</b> <b>9×3 мин через 45 с</b> — темп <b>4:13/км, скорость 14,2 км/ч</b>, пульс до 182</span></td><td class="num">12</td></tr>
           <tr><th>Вс 21</th><td>Длительная 17 км</td><td class="num">17</td></tr>
         </table>
       </div>
@@ -1511,12 +1739,12 @@
           <p class="wk-focus">Последняя полноценная неделя, до главного старта 12 дней. Во вторник — эталонная сессия №3: 4×8 минут на том же пульсе, сравни темп с 15 декабря и 26 января. Это и есть главный отчёт за зиму. Суббота и длительная уже чуть короче.</p>
         </div>
         <table class="wk-tbl">
-          <tr><th>Пн 22</th><td>10 км легко + СБУ + <b>6×12 с в гору</b><span class="add">Спринты в максимальную гору с полным восстановлением — нейромышечная работа, не лактатная · Плавание с тренером</span></td><td class="num">10</td></tr>
-          <tr class="q"><th>Вт 23</th><td><b>4×8 мин через 60 с</b> на пульсе ~176, ориентир 4:22<span class="add">Эталонная сессия №3 — тот же формат и пульс<br><b>Силовая А</b> после бега: разминка пого 2×15, потом присед 2×3 при 75% взрывом, без пар · носки стоя 2×8. Последняя силовая с весом в цикле</span></td><td class="num">15</td></tr>
+          <tr><th>Пн 22</th><td>10 км легко + СБУ + <b>6×12 с в гору</b><span class="add">Спринты с полным отдыхом 90–120 с (в снег — на дорожке: <b>уклон 8–10%, скорость 15,5–16,5 км/ч = 3:38–3:52/км</b> со сходом на борта, либо сухая лестница) · Плавание с тренером</span></td><td class="num">10</td></tr>
+          <tr class="q"><th>Вт 23</th><td><b>4×8 мин строго через 60 с</b> на пульсе ~176, ориентир 4:18–4:22 (дорожка 1%: <b>13,7–14,0 км/ч</b>)<span class="live-tm" data-tm="subL"></span><span class="add">Эталонная сессия №3 — тот же формат и пульс<br><b>Силовая А</b> после бега: разминка пого 2×15, потом присед 2×3 при 75% взрывом, без пар · носки стоя 2×8. Последняя силовая с весом в цикле</span></td><td class="num">15</td></tr>
           <tr><th>Ср 24</th><td>11 км спокойно</td><td class="num">11</td></tr>
-          <tr class="hi"><th>Чт 25</th><td><b>6×800 м через 90 с</b> по 3:50</td><td class="num">14</td></tr>
+          <tr class="hi"><th>Чт 25</th><td><b>6×800 м через 90 с</b> по 3:51–3:53/км (3:05–3:06)<span class="live-tm" data-tm="vo2"></span><span class="add"><b class="alt2">На дорожке (уклон 1%):</b> <b>6×3:06 ч/з 90 с — темп 3:52/км, скорость 15,5–15,6 км/ч</b></span></td><td class="num">14</td></tr>
           <tr><th>Пт 26</th><td>6 км трусцой + СБУ 12 мин<span class="add">Плавание утром, спокойно</span></td><td class="num">6</td></tr>
-          <tr class="q"><th>Сб 27</th><td><b>10×400 м через 30 с</b> по 1:38<span class="add"><b class="alt2">Нет манежа:</b> 6×3 мин через 45 с на дорожке, пульс до 182</span></td><td class="num">10</td></tr>
+          <tr class="q"><th>Сб 27</th><td><b>10×400 м через 30 с</b> по 1:39<span class="live-tm" data-tm="sub3m"></span><span class="add"><b class="alt2">На дорожке (уклон 1%):</b> <b>6×3 мин через 45 с</b> — темп <b>4:13/км, скорость 14,2 км/ч</b>, пульс до 182</span></td><td class="num">10</td></tr>
           <tr><th>Вс 28</th><td>Длительная 14 км</td><td class="num">14</td></tr>
         </table>
       </div>
@@ -1526,16 +1754,16 @@
       <div class="wkb down">
         <div class="wk-top">
           <span class="wk-n">Неделя 22 · главный старт</span><h3>29 марта — 4 апреля</h3><span class="wk-km">52 км</span>
-          <p class="wk-focus">5 км по шоссе в Лужниках 4 апреля — 3-й этап Студенческого кубка БС и первая честная попытка на результат. Ожидание по зиме: 18:20–18:40, при хорошем дне — ближе к 18:15.</p>
+          <p class="wk-focus">5 км по шоссе в Лужниках 4 апреля — 3-й этап СКБС и главный отчёт за зимнюю базу. Реалистичный ориентир (при весе ~74,5 кг): <b>18:30–18:45</b> (при идеальном дне ближе к 18:25).</p>
         </div>
         <table class="wk-tbl">
           <tr><th>Пн 29</th><td>8 км легко + СБУ<span class="add">Плавание с тренером</span></td><td class="num">8</td></tr>
-          <tr class="hi"><th>Вт 30</th><td><b>4×1000 м через 2:30</b> по 3:44<span class="add">В целевом гоночном темпе — ноги должны его вспомнить, но не устать<br><b>Силовая поддерживающая</b> после бега: присед 2×3 при 70% · носки стоя 2×8. Без прыжков</span></td><td class="num">11</td></tr>
+          <tr class="hi"><th>Вт 30</th><td><b>4×1000 м через 2:30</b> по 3:45–3:47 (дорожка 1%: <b>4×3:46 при 15,9–16,0 км/ч</b>)<span class="add">В целевом гоночном темпе — ноги должны его вспомнить, но не устать<br><b>Силовая поддерживающая</b> после бега: присед 2×3 при 70% · носки стоя 2×8. Без прыжков</span></td><td class="num">11</td></tr>
           <tr><th>Ср 31</th><td>8 км спокойно</td><td class="num">8</td></tr>
           <tr><th>Чт 1</th><td>6 км легко + 4×100 м</td><td class="num">6</td></tr>
           <tr><th>Пт 2</th><td>4 км трусцой<span class="add">Плавание утром, коротко и спокойно</span></td><td class="num">4</td></tr>
           <tr><th>Сб 3</th><td>4 км трусцой + 3×80 м</td><td class="num">4</td></tr>
-          <tr class="hi"><th>Вс 4</th><td><b>Старт 5 км, шоссе Лужники</b><span class="add">Разминка 3 км + ускорения, заминка 3 км. Раскладка ровная: первый километр не быстрее 3:40, иначе последние два развалятся</span></td><td class="num">11</td></tr>
+          <tr class="hi"><th>Вс 4</th><td><b>Старт 5 км, шоссе Лужники</b><span class="add">Разминка 3 км + ускорения, заминка 3 км. Раскладка ровная: первый километр строго не быстрее <b>3:43–3:45</b>, а на второй половине накатывать</span></td><td class="num">11</td></tr>
         </table>
       </div>
 
@@ -1567,17 +1795,74 @@
     <p>А настоящая высокая интенсивность у тебя приходит 15 февраля и дальше: 5×3 минуты, 6×800, 8×600. Норвежцы в базовом периоде её тоже не делают — систематический обзор прямо отмечает, что длинных интервалов на 92–97% ЧССмакс в их базе практически нет. Разница лишь в том, что у них рядом живёт короткая анаэробная работа под свою дистанцию, а у тебя её место занимает то, что даёт больший прирост именно на 5 км.</p>
   </section>
 
-  <section class="panel">
-    <h2>Субпорог на беговой дорожке</h2>
+  <section class="panel" id="treadmill-guide">
+    <h2>Субпорог на беговой дорожке (реальные темпы и км/ч при уклоне 1%)</h2>
     <p>Да, и зимой это часто <b>лучше</b> улицы, а не компромисс. Точность интенсивности в этом методе важнее всего, а на снегу и в темноте её не удержать: темп плывёт от покрытия, ветра и скольжения. Норвежцы уходят на тредмил в плохую погоду ровно по этой причине.</p>
     <ul class="note-list">
-      <li><span class="mk">01</span><span><b>Ставь уклон 1%.</b> На дорожке нет сопротивления воздуха, и на скоростях выше 13 км/ч — а твой субпороговый темп это как раз 13,6–14 — ровная лента даёт заниженную нагрузку. Один процент уклона выравнивает её с улицей.</span></li>
+      <li><span class="mk">01</span><span><b>Ставь уклон 1%.</b> На дорожке нет сопротивления воздуха, и на скоростях выше 13 км/ч — а твой реальный субпороговый темп сейчас (при 79,5 кг) это <b>13,0–13,6 км/ч</b> (в январе–марте по мере схода веса к 74–75 кг — <b>13,5–14,2 км/ч</b>) — ровная лента даёт заниженную нагрузку. Один процент уклона выравнивает её с улицей.</span></li>
       <li><span class="mk">02</span><span><b>Ориентируйся на пульс, а не на цифру темпа.</b> В помещении жарко и нет обдува, поэтому при одном и том же темпе пульс на дорожке обычно на 3–6 ударов выше. Держи те же 170–182 уд/мин и позволь темпу быть чуть медленнее уличного — это не потеря формы. Вентилятор и бутылка рядом снимают половину разницы.</span></li>
       <li><span class="mk">03</span><span><b>Длинные форматы — идеальные кандидаты.</b> 4×8 минут и 3×10 минут на дорожке выполняются точнее, чем где бы то ни было: задал скорость и держишь. Вторник и четверг переносятся туда без потерь.</span></li>
       <li><span class="mk">04</span><span><b>Короткие 400-ки на дорожку не переноси — меняй на 3-минутные.</b> Двадцать с лишним отрезков с паузами по 30 секунд превращаются в борьбу с разгоном и торможением ленты. Если в субботу нет манежа, бери 3 минуты через 45 с в темпе километровых (4:15–4:22 по улице), пульс к концу 176–182: 10×400 → 6×3, 12 → 7, 15 → 8, 16 → 9, 18 → 10, 20 → 11, 22 → 12, 25 → 13. Минут работы чуть меньше, потому что отрезки длиннее. В календаре замена стоит под каждой субботой пометкой «Нет манежа».</span></li>
       <li><span class="mk">·</span><span><b>Ещё два варианта.</b> Оставить 400-ки на дорожке: на отдыхе встаёшь на боковые борта, лента крутится на рабочей скорости — 1:40 работы, 30 с на бортах; первые разы держись за поручни. Или на улице по времени: N×90 с через 30 с по пульсу и ощущению — на коротких отрезках точный темп не важен, так что снег не мешает.</span></li>
-      <li><span class="mk">05</span><span><b>Проверь калибровку.</b> Дорожки часто врут на несколько процентов, и пятикилометровый темп по дисплею может не совпадать с реальным. Один раз сравни свой пульс на известном уличном темпе с пульсом на том же темпе по дисплею — дальше просто закладывай эту поправку.</span></li>
+      <li><span class="mk">05</span><span><b>Обязательно калибруй часы по дисплею дорожки.</b> Твой Garmin без GPS завышает темп быстрого бега на 15–20%. Во время тренировки выставляй скорость строго по экрану дорожки (в <b>км/ч при уклоне 1%</b>) и контролируй потолок пульса ≤ 181–182, а при сохранении тренировки на часах выбирай <b>«Калибровать и сохранить»</b> и вводи километраж с дисплея дорожки.</span></li>
     </ul>
+    <div class="tbl-wrap" style="margin-top:6px">
+      <table>
+        <thead>
+          <tr>
+            <th>Формат тренировки</th>
+            <th class="num">Как задать на дорожке (1%)</th>
+            <th class="num">Блок A (79,5 кг)</th>
+            <th class="num">Блок B (~77 кг)</th>
+            <th class="num">Блок C (~75,5 кг)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Лёгкий кросс / разминка</th>
+            <td class="num">По времени, ЧСС 122–145</td>
+            <td class="num">5:36–6:10 /км<br><b>9,7–10,7 км/ч</b></td>
+            <td class="num">5:28–6:00 /км<br><b>10,0–11,0 км/ч</b></td>
+            <td class="num">5:20–5:52 /км<br><b>10,2–11,3 км/ч</b></td>
+          </tr>
+          <tr class="key-row">
+            <th scope="row">Вт · Длинный (4×8, 3×10)</th>
+            <td class="num">Строго ч/з 60–90 с (шаг 4,5 км/ч)</td>
+            <td class="num">4:35 /км<br><b style="color:var(--sub)">13,1 км/ч</b></td>
+            <td class="num">4:28 /км<br><b style="color:var(--sub)">13,4 км/ч</b></td>
+            <td class="num">4:22 /км<br><b style="color:var(--sub)">13,7 км/ч</b></td>
+          </tr>
+          <tr class="key-row">
+            <th scope="row">Чт · Средний (8–10×1000)</th>
+            <td class="num">По времени 8–10×4:28..4:15 ч/з 60 с</td>
+            <td class="num">4:28 /км<br><b style="color:var(--sub)">13,4 км/ч</b></td>
+            <td class="num">4:22 /км<br><b style="color:var(--sub)">13,7 км/ч</b></td>
+            <td class="num">4:15 /км<br><b style="color:var(--sub)">14,1 км/ч</b></td>
+          </tr>
+          <tr class="key-row">
+            <th scope="row">Сб · Замена 400-к (3-минутки)</th>
+            <td class="num">10–12×3 мин ч/з 45 с</td>
+            <td class="num">4:24 /км<br><b style="color:var(--sub)">13,6 км/ч</b></td>
+            <td class="num">4:19 /км<br><b style="color:var(--sub)">13,9 км/ч</b></td>
+            <td class="num">4:13 /км<br><b style="color:var(--sub)">14,2 км/ч</b></td>
+          </tr>
+          <tr>
+            <th scope="row">Сб · 400-ки с бортами</th>
+            <td class="num">18–22×1:44..1:39 / 30 с на бортах</td>
+            <td class="num">4:20 /км<br><b>13,8 км/ч</b></td>
+            <td class="num">4:15 /км<br><b>14,1 км/ч</b></td>
+            <td class="num">4:08 /км<br><b>14,5 км/ч</b></td>
+          </tr>
+          <tr>
+            <th scope="row">Пн · Спринты 6×12 с в гору</th>
+            <td class="num"><b>Уклон 8–10%</b>, сход на борта, отд. 2 мин</td>
+            <td class="num">3:45 /км<br><b>15,5–16,0 км/ч</b></td>
+            <td class="num">3:42 /км<br><b>16,0–16,3 км/ч</b></td>
+            <td class="num">3:38 /км<br><b>16,2–16,5 км/ч</b></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
   </section>
 
   <section class="panel">
@@ -1946,7 +2231,7 @@
   <div class="part-divider" id="part-spring">
     <p class="eyebrow">Часть II · Соревновательный блок · 12 апреля — 4 июля 2027 · Недели 24–35</p>
     <h1>Весна на скорости: выход из 18:00, зачёт 3 км и Триатлон</h1>
-    <p class="standfirst">Прямое продолжение «Зимы на пороге» в сезон по норвежской системе. Зимний фундамент ПАНО и штанги удерживается двумя субпорогами в неделю, а третий качественный день переводит накопленный порог в целевые <b>3:35/км на плоских «5 вёрст» (суббота 29 мая)</b>, максимум на <b>зачёте 3 км в начале июня (&lt; 10:30)</b> и быстрый беговой этап <b>триатлон-спринта (20 июня)</b> перед уходом на июльские военные сборы.</p>
+    <p class="standfirst">Прямое продолжение «Зимы на пороге» в сезон по норвежской системе. Зимний фундамент ПАНО и штанги удерживается двумя субпорогами в неделю, а третий качественный день ступенчато переводит апрельский выход из зимы (~18:30–18:45) в целевые <b>3:35/км на плоских «5 вёрст» (суббота 29 мая)</b>, максимум на <b>зачёте 3 км в начале июня (&lt; 10:30)</b> и быстрый беговой этап <b>триатлон-спринта (20 июня)</b> перед уходом на июльские военные сборы.</p>
 
     <div class="goals">
       <div class="goal" style="border-top-color:var(--rest)">
@@ -1962,7 +2247,7 @@
       <div class="goal" style="border-top-color:var(--hard)">
         <span class="lbl">Начало июня · пик №2</span>
         <span class="val">&lt; 10:30 (3 км)</span>
-        <span class="sub">Зачёт на максимум · 3:28–3:30/км</span>
+        <span class="sub">Зачёт на максимум · 3:28–3:31/км</span>
       </div>
       <div class="goal" style="border-top-color:var(--sub)">
         <span class="lbl">20 июня → 1 июля</span>
@@ -1980,7 +2265,7 @@
       <text x="57" y="55" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="var(--rest)">КОСЫГИНА</text>
 
       <rect x="109" y="34" width="245" height="34" fill="var(--sub-soft)" stroke="var(--sub)" stroke-width="1.5"/>
-      <text x="231" y="55" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="var(--sub)">РАЗБЕЖКА · 2 СУБПОРОГА + СПЕЦИФИКА</text>
+      <text x="231" y="55" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="var(--sub)">РАЗБЕЖКА · 2 СУБПОРОГА + СТУПЕНИ 5K</text>
 
       <rect x="358" y="34" width="275" height="34" fill="var(--hard-soft)" stroke="var(--hard)" stroke-width="1.5"/>
       <text x="495" y="55" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="var(--hard)">ШТУРМ 5 КМ (29.05) → ЗАЧЁТ 3 КМ</text>
@@ -2052,13 +2337,13 @@
             <td class="num" style="text-align:left">4 апр (Вс)</td>
             <td><b>Забег «Апрель» (БС + III этап СКБС)</b><br>ОК «Лужники» и Лужнецкая наб.</td>
             <td class="num" style="text-align:left">Плоский стол<br>&lt; 10 м</td>
-            <td><b>Финал Части I (Неделя 22).</b> Эталонно быстрая шоссейная трасса, базовый ориентир 18:20–18:35 для настройки весенних темпов.</td>
+            <td><b>Финал Части I (Неделя 22).</b> Эталонно быстрая шоссейная трасса, честный ориентир выхода из зимы <b>18:30–18:45</b> для настройки весенних темпов.</td>
           </tr>
           <tr>
             <td class="num" style="text-align:left">17 апр (Сб)</td>
             <td><b>Московский полумарафон · 5 км</b><br>Воробьёвы горы, ул. Косыгина — МГУ</td>
             <td class="num" style="text-align:left">Спуск + тягун<br>~55–65 м</td>
-            <td><b>Слот куплен · Старт B (Неделя 24).</b> Не лететь со спуска быстрее 3:30/км, в подъём работать по мощности (~415–430 Вт). <i>(Альтернатива в этот же день — плоский «Весенний Гром 5 км» в Мещерском парке, но менять слот не нужно).</i></td>
+            <td><b>Слот куплен · Старт B (Неделя 24).</b> Не лететь со спуска быстрее 3:33/км, в подъём работать по мощности (~410–425 Вт). <i>(Альтернатива в этот же день — плоский «Весенний Гром 5 км» в Мещерском парке, но менять слот не нужно).</i></td>
           </tr>
           <tr>
             <td class="num" style="text-align:left">22–23 мая</td>
@@ -2102,8 +2387,8 @@
     <div class="findings">
       <div class="finding">
         <span class="num">2 субпорога + 1 X-сессия</span>
-        <h3>Порог держим, скорость затачиваем</h3>
-        <p>Бросать субпорог весной нельзя — через месяц упадёт ПАНО. Поэтому вторник (длинный субпорог 4×8 / 3×10 мин) и суббота (16–20×400 м через 30 с) остаются опорой, а четверг переходит на гоночный темп 5 км (3:35/км) и затем 3 км (3:29/км).</p>
+        <h3>Ступенчатая конверсия (3:40 → 3:35)</h3>
+        <p>Вторник и суббота держат высокий ПАНО субпорогом со строгим отдыхом 60 с. А четверг плавно подводит скорость от реального апрельского выхода (~18:35) к 17:58: сначала 5×1000 по 3:40, затем 6×800 по 3:37 и 4×1200 по 3:36.</p>
         <cite>Tjelta, 2019 · Casado et al., 2023</cite>
       </div>
       <div class="finding">
@@ -2124,57 +2409,62 @@
   <!-- INTERACTIVE SPRING PACE CALCULATOR -->
   <section class="sec" id="p2-paces">
     <div class="sec-head">
-      <p class="sec-label">Калькулятор весенних зон</p>
-      <h2>Рабочие темпы на апрель — июнь 2027</h2>
-      <p>Введи свой фактический результат с пятёрки <b>4 апреля в Лужниках</b> — субпороговые коридоры пересчитаются от реальной формы, не нарушая потолок ЧСС 182:</p>
+      <p class="sec-label">Калькулятор весенних зон (от реальности 4 апреля)</p>
+      <h2>Рабочие темпы и скорости дорожки на апрель — июнь 2027</h2>
+      <p>По умолчанию выставлен честный калиброванный ориентир на 4 апреля (<b>18:35</b>). Введи свой фактический результат Лужников — и все весенние темпы и скорости дорожки пересчитаются автоматически:</p>
     </div>
 
     <div class="calc-box">
       <div class="calc-controls">
         <label for="april5k">Твоё время 5 км (4.04):</label>
-        <input id="april5k" type="text" value="18:25" aria-label="Время 5 км ММ:СС">
-        <button class="calc-preset" type="button" data-time="18:40">18:40</button>
-        <button class="calc-preset" type="button" data-time="18:25">18:25</button>
-        <button class="calc-preset" type="button" data-time="18:10">18:10</button>
+        <input id="april5k" type="text" value="18:35" aria-label="Время 5 км ММ:СС">
+        <button class="calc-preset" type="button" data-time="18:50">18:50</button>
+        <button class="calc-preset" type="button" data-time="18:35">18:35 (реал)</button>
+        <button class="calc-preset" type="button" data-time="18:20">18:20</button>
       </div>
-      <span style="font-family:var(--f-mono);font-size:12px;color:var(--sub);" id="calcStatus">Расчётный ПАНО: ~4:03/км · прямая готовность атаковать &lt; 18:00 к 27 мая</span>
+      <span style="font-family:var(--f-mono);font-size:12px;color:var(--sub);" id="calcStatus">Расчётный ПАНО к апрелю: ~4:05/км (14,7 км/ч) · ступенчатый выход на штурм 17:59 к 29 мая</span>
     </div>
 
     <div class="tbl-wrap">
       <table>
         <thead>
-          <tr><th>Зона</th><th>Темп</th><th>Пульс / Мощность</th><th>Роль весной</th></tr>
+          <tr><th>Зона</th><th>Темп (улица / стадион)</th><th class="num">Дорожка (уклон 1%)</th><th>Пульс / Мощность</th><th>Роль весной</th></tr>
         </thead>
         <tbody>
           <tr>
-            <td><b>Лёгкий бег</b></td>
-            <td id="p-easy" style="font-family:var(--f-mono)">5:05–5:45 /км</td>
-            <td style="font-family:var(--f-mono)">126–146 уд/мин (Z1–Z2)</td>
+            <td><b>Лёгкий бег (асфальт)</b></td>
+            <td id="p-easy" style="font-family:var(--f-mono)">5:07–5:47 /км</td>
+            <td id="p-easy-spd" class="num"><b>10,4–11,7 км/ч</b></td>
+            <td style="font-family:var(--f-mono)">124–146 уд/мин (Z1–Z2)</td>
             <td>Пн, Ср (кафедра), Пт, Вс. В майскую и июньскую жару — строго по пульсу, не догоняя темп.</td>
           </tr>
           <tr>
             <td><span class="pill sub">суб · длинный</span></td>
-            <td id="p-sub-l" style="font-family:var(--f-mono)">4:13–4:19 /км</td>
-            <td style="font-family:var(--f-mono)">170–178 уд/мин (~385–405 Вт)</td>
-            <td>Вторник: 4×7, 4×8, 3×10 мин через 60–90 с. Удержание зимнего ПАНО.</td>
+            <td id="p-sub-l" style="font-family:var(--f-mono)">4:15–4:21 /км</td>
+            <td id="p-sub-l-spd" class="num"><b style="color:var(--sub)">13,8–14,1 км/ч</b></td>
+            <td style="font-family:var(--f-mono)">170–178 уд/мин (~395–415 Вт)</td>
+            <td>Вторник: 4×7, 4×8, 3×10 мин <b>строго через 60–90 с</b>. Удержание зимнего ПАНО.</td>
           </tr>
           <tr>
             <td><span class="pill sub">суб · короткий</span></td>
-            <td id="p-sub-s" style="font-family:var(--f-mono)">3:59–4:05 /км (1:36–1:38 / 400 м)</td>
+            <td id="p-sub-s" style="font-family:var(--f-mono)">4:01–4:07 /км (1:36–1:39 / 400 м)</td>
+            <td id="p-sub-s-spd" class="num"><b style="color:var(--sub)">14,6–14,9 км/ч</b></td>
             <td style="font-family:var(--f-mono)">175–182 уд/мин (потолок 182!)</td>
-            <td>Суббота: 14–20×400 м через 30 с. Высокая частота и экономичность без закисления.</td>
+            <td>Суббота: 14–20×400 м через 30 с (на ленте 3-минутки ч/з 45 с на 0,3 км/ч мягче).</td>
           </tr>
           <tr class="key-row">
             <td><span class="pill hard">специфика 5 км</span></td>
-            <td id="p-5k" style="font-family:var(--f-mono)"><b>3:35–3:37 /км</b> (1:25–1:26 / 400 м)</td>
+            <td id="p-5k" style="font-family:var(--f-mono)"><b>3:39 → 3:35 /км</b> (1:27 → 1:25 / 400 м)</td>
+            <td id="p-5k-spd" class="num"><b style="color:var(--hard)">16,4 → 16,7 км/ч</b></td>
             <td style="font-family:var(--f-mono)">184–193 уд/мин</td>
-            <td>Четверг (апрель–май): 5×1000 м, 6×800 м, 4×1200 м под целевые <b>17:55–17:59</b> (29 мая).</td>
+            <td>Четверг (апрель–май): ступенчато от 5×1000 по 3:40 к 4×1200 по 3:36 под штурм <b>&lt; 18:00</b> (29 мая).</td>
           </tr>
           <tr class="key-row">
             <td><span class="pill hard">специфика 3 км</span></td>
-            <td id="p-3k" style="font-family:var(--f-mono)"><b>3:28–3:30 /км</b> (1:23–1:24 / 400 м)</td>
+            <td id="p-3k" style="font-family:var(--f-mono)"><b>3:28–3:31 /км</b> (1:23–1:24 / 400 м)</td>
+            <td id="p-3k-spd" class="num"><b style="color:var(--hard)">17,1–17,3 км/ч</b></td>
             <td style="font-family:var(--f-mono)">188–198 уд/мин</td>
-            <td>Конец мая — начало июня: 10×400 м, 5×600 м по 2:05–2:06, 4×300 м по 1:02 под <b>10:25–10:30</b>.</td>
+            <td>Конец мая — начало июня: 10×400 м, 5×600 м по 2:05–2:07, 4×300 м по 1:02 под <b>10:25–10:33</b>.</td>
           </tr>
         </tbody>
       </table>
@@ -2193,7 +2483,7 @@
       <button class="flt-btn active" type="button" data-p2filter="all">Все недели (24–35)</button>
       <button class="flt-btn" type="button" data-p2filter="trans">Косыгина и вход в сборы</button>
       <button class="flt-btn" type="button" data-p2filter="core">Разбежка + Триатлон</button>
-      <button class="flt-btn" type="button" data-p2filter="sharp">Пики 5 км (27.05) и 3 км</button>
+      <button class="flt-btn" type="button" data-p2filter="sharp">Пики 5 км (29.05) и 3 км</button>
       <button class="flt-btn" type="button" data-p2filter="races">Только недели со стартами</button>
     </div>
 
@@ -2205,23 +2495,23 @@
         <span class="wk-n">Неделя 24</span>
         <h3>12–18 апреля · Московский полумарафон (5 км)</h3>
         <span class="wk-km">54 км · старт B на рельефе</span>
-        <p class="wk-focus">Прямое продолжение Недели 23. В субботу 17 апреля — спутник Московского полумарафона 5 км по ул. Косыгина (слот уже куплен). Трасса со спуском от МГУ/Вернадского и затяжным обратным подъёмом к Воробьёвым горам: плоский рекорд там не ставится, зато это мощная скоростно-силовая работа за 6 недель до главного штурма < 18:00 на плоских «5 вёрст» (29 мая).</p>
+        <p class="wk-focus">Прямое продолжение Недели 23. В субботу 17 апреля — спутник Московского полумарафона 5 км по ул. Косыгина (слот куплен). Трасса со спуском от МГУ/Вернадского и затяжным обратным подъёмом к Воробьёвым горам (~55–65 м набора): рекорд там не ставится, бежим по мощности (~410–425 Вт) как силовую работу за 6 недель до плоских «5 вёрст» 29 мая.</p>
       </div>
       <table class="wk-tbl"><tbody>
-        <tr><th scope="row">Пн 12</th><td><b>8 км легко + СБУ 12 мин</b><span class="add">Плавание с тренером 45 мин спокойно (Z1–Z2, после возможного кросса 10.04 только техника)</span></td><td class="num">8</td></tr><tr class="q"><th scope="row">Вт 13</th><td><span class='pill sub'>субпорог</span><b>4×6 мин через 60 с</b> (управляемо, ЧСС 172–178)<span class="add"><span class='pill str'>силовая А0</span>После бега: пого 2×10 · присед 2×4 @75% взрывом · румынская тяга 2×5 @65% · носки стоя 2×8 (~20 контактов)</span></td><td class="num">11</td></tr><tr><th scope="row">Ср 14</th><td><span class='pill rest'>кафедра</span><b>8 км спокойно</b><span class="add">Защищённый день: без зала, прыжков и ускорений. Сон 8 ч</span></td><td class="num">8</td></tr><tr><th scope="row">Чт 15</th><td><b>6 км легко + 4×100 м страйдов</b> через 60–75 с полного отдыха<span class="add">Проверить упругость стопы перед субботой</span></td><td class="num">7</td></tr><tr><th scope="row">Пт 16</th><td><b>4 км трусцой + 2×80 м</b><span class="add">Утреннее плавание пропустить или не дольше 20 мин без нагрузки</span></td><td class="num">4</td></tr><tr class="hi"><th scope="row">Сб 17</th><td><span class='pill hard'>старт B</span><b>Московский полумарафон · 5 км (Воробьёвы горы / ул. Косыгина)</b><span class="add">Разминка 3 км + 4 ускорения, заминка 2 км. Тактика: не лететь под гору быстрее 3:30/км (береги квадрицепсы!), после разворота в тягун к МГУ работать ровно по мощности (~415–430 Вт) и частоте шага. Без силовой</span></td><td class="num">10</td></tr><tr><th scope="row">Вс 18</th><td><b>6 км восстановительной трусцы</b> (ЧСС до 132)<span class="add">Велостанок или шоссе 45 мин совсем легко — вымыть крепатуру после спуска по Косыгина</span></td><td class="num">6</td></tr>
+        <tr><th scope="row">Пн 12</th><td><b>8 км легко + СБУ 12 мин</b><span class="add">Плавание с тренером 45 мин спокойно (Z1–Z2)</span></td><td class="num">8</td></tr><tr class="q"><th scope="row">Вт 13</th><td><span class='pill sub'>субпорог</span><b>4×6 мин строго через 60 с</b> (~4:16–4:20/км · дорожка 1%: <b>13,8–14,1 км/ч</b>, ЧСС 172–178)<span class="add"><span class='pill str'>силовая А0</span>После бега: пого 2×10 · присед 2×4 @75% взрывом · румынская тяга 2×5 @65% · носки стоя 2×8 (~20 контактов)</span></td><td class="num">11</td></tr><tr><th scope="row">Ср 14</th><td><span class='pill rest'>кафедра</span><b>8 км спокойно по пульсу (125–142)</b><span class="add">Защищённый день: без зала, прыжков и ускорений. Сон 8 ч</span></td><td class="num">8</td></tr><tr><th scope="row">Чт 15</th><td><b>6 км легко + 4×100 м страйдов</b> через 60–75 с полного отдыха<span class="add">Проверить упругость стопы перед субботой</span></td><td class="num">7</td></tr><tr><th scope="row">Пт 16</th><td><b>4 км трусцой + 2×80 м</b><span class="add">Утреннее плавание пропустить или не дольше 20 мин без нагрузки</span></td><td class="num">4</td></tr><tr class="hi"><th scope="row">Сб 17</th><td><span class='pill hard'>старт B</span><b>Московский полумарафон · 5 км (Воробьёвы горы / ул. Косыгина)</b><span class="add">Разминка 3 км + 4 ускорения, заминка 2 км. Тактика: не лететь под гору быстрее 3:33/км (береги квадрицепсы!), в тягун обратно к МГУ работать ровно по мощности (~410–425 Вт) и каденсу 180+. Без силовой</span></td><td class="num">10</td></tr><tr><th scope="row">Вс 18</th><td><b>6 км восстановительной трусцы</b> (ЧСС до 132)<span class="add">Велостанок или шоссе 45 мин совсем легко — вымыть крепатуру после спуска по Косыгина</span></td><td class="num">6</td></tr>
       </tbody></table>
     </article>
-<p class="cal-phase core p2-hdr" data-p2phase="core">Фаза 5 · Норвежская разбежка под < 18:00 на 5 км (19 апреля — 9 мая)</p>
+<p class="cal-phase core p2-hdr" data-p2phase="core">Фаза 5 · Норвежская разбежка от 18:35 к < 18:00 (19 апреля — 9 мая)</p>
 
     <article class="wkb p2-wk" data-p2phase="core" data-p2race="0" data-start="2027-04-19" data-end="2027-04-25" id="wk-25">
       <div class="wk-top">
         <span class="wk-n">Неделя 25</span>
         <h3>19–25 апреля</h3>
         <span class="wk-km">66 км · 54 мин субпорога</span>
-        <p class="wk-focus">Переход на весеннюю соревновательную структуру. После спусков на Косыгина квадрицепсы восстанавливаются до вторника — делаем два контролируемых субпорога и мягкое переменное касание темпа 3:35/км в субботу. Уточняем весенние субпороговые темпы по итогам 4 апреля.</p>
+        <p class="wk-focus">Переход на весеннюю соревновательную структуру. Темпы субпорогов уточняем по факту Лужников (4.04): при 18:35 на 4.04 длинный субпорог идёт по 4:15–4:21/км (дорожка 1%: 13,8–14,1 км/ч), короткий — по 1:37–1:39 на 400 м, всегда при жёстком потолке пульса 182.</p>
       </div>
       <table class="wk-tbl"><tbody>
-        <tr><th scope="row">Пн 19</th><td><b>9 км легко + СБУ 12 мин</b><span class="add">Плавание 50 мин: серии 10×100 м на скольжение и выдох, отдых 15 с</span></td><td class="num">9</td></tr><tr class="q"><th scope="row">Вт 20</th><td><span class='pill sub'>субпорог</span><b>4×7 мин через 60 с</b> (длинный субпорог ~4:13–4:19, ЧСС 172–178)<span class="add"><span class='pill str'>силовая А</span>Пого 2×10 · присед 1×3 @85% + 2×3 @72% взрывом ↔ прыжки вверх 3×4 (~32 контакта) · румынская 2×5 @70% · носки 3×8</span></td><td class="num">12</td></tr><tr><th scope="row">Ср 21</th><td><span class='pill rest'>кафедра</span><b>10 км спокойно</b> (ЧСС 130–142)<span class="add">Только лёгкий бег</span></td><td class="num">10</td></tr><tr class="q"><th scope="row">Чт 22</th><td><span class='pill sub'>субпорог</span><b>16×400 м через 30 с</b> по ~1:36–1:38 (стадион/асфальт, ЧСС до 180)<span class="add">Короткий субпорог: быстрый экономичный шаг при низком лактате</span></td><td class="num">11</td></tr><tr><th scope="row">Пт 23</th><td><b>6 км трусцой + 5×100 м страйдов</b> (отдых строго 60 с!)<span class="add">Плавание утром 45 мин спокойно</span></td><td class="num">7</td></tr><tr class="q"><th scope="row">Сб 24</th><td><span class='pill sub'>переменный</span><b>3×(6 мин субпорог + 30 с свободно по 3:35/км)</b> через 90 с трусцы<span class="add">Знакомим ноги с целевой скоростью пятёрки поверх порога без закисления. Кор + копенгагенская планка 15 мин</span></td><td class="num">11</td></tr><tr><th scope="row">Вс 25</th><td><b>Длительная 14 км</b> вся в Z1 (ЧСС до 138)<span class="add">Велосипед 45–50 мин легко вечером или отдельно</span></td><td class="num">14</td></tr>
+        <tr><th scope="row">Пн 19</th><td><b>9 км легко + СБУ 12 мин</b><span class="add">Плавание 50 мин: серии 10×100 м на скольжение и выдох, отдых 15 с</span></td><td class="num">9</td></tr><tr class="q"><th scope="row">Вт 20</th><td><span class='pill sub'>субпорог</span><b>4×7 мин строго через 60 с</b> (~4:15–4:21/км · дорожка 1%: <b>13,8–14,1 км/ч</b>, ЧСС 172–178)<span class="add"><span class='pill str'>силовая А</span>Пого 2×10 · присед 1×3 @85% + 2×3 @72% взрывом ↔ прыжки вверх 3×4 (~32 контакта) · румынская 2×5 @70% · носки 3×8</span></td><td class="num">12</td></tr><tr><th scope="row">Ср 21</th><td><span class='pill rest'>кафедра</span><b>10 км спокойно</b> (ЧСС 128–142)<span class="add">Только лёгкий бег</span></td><td class="num">10</td></tr><tr class="q"><th scope="row">Чт 22</th><td><span class='pill sub'>субпорог</span><b>16×400 м через 30 с</b> по ~1:37–1:39 (стадион/асфальт; дорожка 1%: 9×3 мин ч/з 45 с при <b>14,5 км/ч</b>, ЧСС до 180)<span class="add">Короткий субпорог: быстрый экономичный шаг при низком лактате</span></td><td class="num">11</td></tr><tr><th scope="row">Пт 23</th><td><b>6 км трусцой + 5×100 м страйдов</b> (отдых строго 60 с!)<span class="add">Плавание утром 45 мин спокойно</span></td><td class="num">7</td></tr><tr class="q"><th scope="row">Сб 24</th><td><span class='pill sub'>переменный</span><b>3×(6 мин субпорог 4:18 + 30 с свободно по 3:38/км)</b> через 90 с трусцы<span class="add">Плавное знакомство ног со скоростью ~18:10 поверх порога без закисления. Кор + копенгагенская планка 15 мин</span></td><td class="num">11</td></tr><tr><th scope="row">Вс 25</th><td><b>Длительная 14 км</b> вся в Z1 (ЧСС до 138)<span class="add">Велосипед 45–50 мин легко вечером или отдельно</span></td><td class="num">14</td></tr>
       </tbody></table>
     </article>
 
@@ -2229,11 +2519,11 @@
       <div class="wk-top">
         <span class="wk-n">Неделя 26</span>
         <h3>26 апреля — 2 мая</h3>
-        <span class="wk-km">74 км · 2 субпорога + 1 специфика 5K</span>
-        <p class="wk-focus">Классическая соревновательная формула норвежской модели: вторник и суббота держат высокий ПАНО субпорогом, а четверг переходит на целевой гоночный темп пятёрки (3:35–3:37/км). Первые две тысячи в четверг строго не быстрее 3:36 — задача накопить экономичность на этой скорости, а не устроить гонку на тренировке.</p>
+        <span class="wk-km">74 км · 2 субпорога + ступень 1 специфики 5K</span>
+        <p class="wk-focus">Первая специфическая работа четверга строится не скачком сразу в 3:35, а ступенью от реальной апрельской формы: начинаем с 5×1000 м по 3:39–3:41/км (темп ~18:15–18:20), чтобы закрыть все 5 отрезков ровно и с запасом.</p>
       </div>
       <table class="wk-tbl"><tbody>
-        <tr><th scope="row">Пн 26</th><td><b>10 км легко + СБУ + 5×100 м страйдов</b><span class="add">Плавание 50 мин спокойно (включить 4×100 м с прицеливанием вперёд каждые 6 гребков)</span></td><td class="num">10</td></tr><tr class="q"><th scope="row">Вт 27</th><td><span class='pill sub'>субпорог</span><b>4×8 мин через 60 с</b> (~4:12–4:18/км, ЧСС 172–178)<span class="add"><span class='pill str'>силовая А</span>Пого 2×10 · присед 1×3 @85% + 2×3 @72% взрывом ↔ серийные прыжки 3×4 (~32 контакта) · тяга 2×4 @72% · носки 3×8</span></td><td class="num">13</td></tr><tr><th scope="row">Ср 28</th><td><span class='pill rest'>кафедра</span><b>10 км спокойно</b><span class="add">Без дополнительных нагрузок</span></td><td class="num">10</td></tr><tr class="hi"><th scope="row">Чт 29</th><td><span class='pill hard'>специфика 5K</span><b>5×1000 м через 2:00 по 3:35–3:37/км</b><span class="add">Стадион или ровная набережная Лужников. Разминка 3 км + СБУ + 3×80 м, заминка 2 км</span></td><td class="num">11</td></tr><tr><th scope="row">Пт 30</th><td><b>6 км восстановительно</b><span class="add">Плавание утром 45 мин легко</span></td><td class="num">6</td></tr><tr class="q"><th scope="row">Сб 1</th><td><span class='pill sub'>субпорог</span><b>18×400 м через 30 с</b> по 1:36–1:38 (ЧСС до 181)<span class="add"><span class='alt'>Либо старт / прикидка:</span> 1 мая Студенческий кросс БС (если заявлен за вуз) или контролируемый тест на плоских «5 вёрст Коломенское / Строгино»</span></td><td class="num">10</td></tr><tr><th scope="row">Вс 2</th><td><b>Длительная 14 км легко</b><span class="add">Велосипед 60 мин в Z1–Z2 (прикатка посадки к июньскому спринту)</span></td><td class="num">14</td></tr>
+        <tr><th scope="row">Пн 26</th><td><b>10 км легко + СБУ + 5×100 м страйдов</b><span class="add">Плавание 50 мин спокойно (включить 4×100 м с прицеливанием вперёд каждые 6 гребков)</span></td><td class="num">10</td></tr><tr class="q"><th scope="row">Вт 27</th><td><span class='pill sub'>субпорог</span><b>4×8 мин строго через 60 с</b> (~4:15–4:20/км · дорожка 1%: <b>13,8–14,1 км/ч</b>, ЧСС 172–178)<span class="add"><span class='pill str'>силовая А</span>Пого 2×10 · присед 1×3 @85% + 2×3 @72% взрывом ↔ серийные прыжки 3×4 (~32 контакта) · тяга 2×4 @72% · носки 3×8</span></td><td class="num">13</td></tr><tr><th scope="row">Ср 28</th><td><span class='pill rest'>кафедра</span><b>10 км спокойно</b><span class="add">Без дополнительных нагрузок</span></td><td class="num">10</td></tr><tr class="hi"><th scope="row">Чт 29</th><td><span class='pill hard'>специфика 5K · ст.1</span><b>5×1000 м через 2:00 по 3:39–3:41/км</b> (дорожка 1%: <b>16,3–16,4 км/ч</b>)<span class="add">Стадион или ровная набережная Лужников. Первая тысяча не быстрее 3:41 — контролируемый шаг к 18:15. Разминка 3 км + СБУ, заминка 2 км</span></td><td class="num">11</td></tr><tr><th scope="row">Пт 30</th><td><b>6 км восстановительно</b><span class="add">Плавание утром 45 мин легко</span></td><td class="num">6</td></tr><tr class="q"><th scope="row">Сб 1</th><td><span class='pill sub'>субпорог</span><b>18×400 м через 30 с</b> по 1:37–1:38 (ЧСС до 181)<span class="add"><span class='alt'>Либо старт / прикидка:</span> 1 мая Студенческий кросс БС (если заявлен за вуз) или контролируемый тест на плоских «5 вёрст Коломенское / Строгино»</span></td><td class="num">10</td></tr><tr><th scope="row">Вс 2</th><td><b>Длительная 14 км легко</b><span class="add">Велосипед 60 мин в Z1–Z2 (прикатка посадки к июньскому спринту)</span></td><td class="num">14</td></tr>
       </tbody></table>
     </article>
 
@@ -2241,11 +2531,11 @@
       <div class="wk-top">
         <span class="wk-n">Неделя 27</span>
         <h3>3–9 мая · пик весенней загрузки</h3>
-        <span class="wk-km">78 км · 66 мин субпорога + 4,8 км темпа 5K</span>
-        <p class="wk-focus">Пиковая по объёму неделя весны ровно за 3 недели до главной пятёрки 27 мая. Десятиминутные отрезки во вторник удерживают максимальную мощность ПАНО, а 6×800 м с паузой 90 секунд закрепляют крейсерский шаг на 3:34–3:36/км.</p>
+        <span class="wk-km">78 км · 66 мин субпорога + ступень 2 темпа 5K</span>
+        <p class="wk-focus">Пиковая по объёму неделя весны за 3 недели до главной пятёрки 29 мая. В четверг сдвигаем специфику на вторую ступень — 6×800 м по 3:36–3:38/км (2:53–2:54), подводя ноги вплотную к рубежу 18:00.</p>
       </div>
       <table class="wk-tbl"><tbody>
-        <tr><th scope="row">Пн 3</th><td><b>10 км легко + СБУ + 5×100 м страйдов</b><span class="add">Плавание 50 мин технически</span></td><td class="num">10</td></tr><tr class="q"><th scope="row">Вт 4</th><td><span class='pill sub'>субпорог</span><b>3×10 мин через 90 с</b> (~4:13–4:18/км, ЧСС 173–179)<span class="add"><span class='pill str'>силовая А</span>Пого 2×10 · присед 1×3 @85% + 2×3 @70% взрывом ↔ прыжки 2×4 (~28 контактов) · выпрыгивания 2×3 · носки 2×8</span></td><td class="num">13</td></tr><tr><th scope="row">Ср 5</th><td><span class='pill rest'>кафедра</span><b>11 км спокойно</b><span class="add">Сон 8 ч, вес плавно подходит к боевым 73,5–74,5 кг</span></td><td class="num">11</td></tr><tr class="hi"><th scope="row">Чт 6</th><td><span class='pill hard'>специфика 5K</span><b>6×800 м через 90 с по 2:51–2:53</b> (темп 3:34–3:36/км)<span class="add">Ровная раскладка без финишного рывка: после 6-го отрезка должен оставаться запас ещё на один</span></td><td class="num">11</td></tr><tr><th scope="row">Пт 7</th><td><b>7 км трусцой</b><span class="add">Плавание утром 45 мин спокойно</span></td><td class="num">7</td></tr><tr class="q"><th scope="row">Сб 8</th><td><span class='pill sub'>субпорог</span><b>20×400 м через 30 с</b> по 1:35–1:37 (ЧСС до 182)<span class="add">Болгарские выпады 2×6/нога с лёгкими гантелями + копенгагенская планка 2×20 с (последняя субботняя подкачка)</span></td><td class="num">11</td></tr><tr><th scope="row">Вс 9</th><td><b>Длительная 15 км в Z1</b><span class="add">Велосипед 60 мин легко (в конце 4×10 с ускорений каденса)</span></td><td class="num">15</td></tr>
+        <tr><th scope="row">Пн 3</th><td><b>10 км легко + СБУ + 5×100 м страйдов</b><span class="add">Плавание 50 мин технически</span></td><td class="num">10</td></tr><tr class="q"><th scope="row">Вт 4</th><td><span class='pill sub'>субпорог</span><b>3×10 мин через 90 с</b> (~4:15–4:20/км · дорожка 1%: <b>13,8–14,1 км/ч</b>, ЧСС 173–179)<span class="add"><span class='pill str'>силовая А</span>Пого 2×10 · присед 1×3 @85% + 2×3 @70% взрывом ↔ прыжки 2×4 (~28 контактов) · выпрыгивания 2×3 · носки 2×8</span></td><td class="num">13</td></tr><tr><th scope="row">Ср 5</th><td><span class='pill rest'>кафедра</span><b>11 км спокойно</b><span class="add">Сон 8 ч, вес плавно подходит к боевым 73,5–74,5 кг</span></td><td class="num">11</td></tr><tr class="hi"><th scope="row">Чт 6</th><td><span class='pill hard'>специфика 5K · ст.2</span><b>6×800 м через 90 с по 2:53–2:54</b> (темп 3:36–3:38/км · дорожка 1%: <b>16,5–16,7 км/ч</b>)<span class="add">Ровная раскладка без финишного рывка: после 6-го отрезка должен оставаться запас ещё на один</span></td><td class="num">11</td></tr><tr><th scope="row">Пт 7</th><td><b>7 км трусцой</b><span class="add">Плавание утром 45 мин спокойно</span></td><td class="num">7</td></tr><tr class="q"><th scope="row">Сб 8</th><td><span class='pill sub'>субпорог</span><b>20×400 м через 30 с</b> по 1:36–1:38 (ЧСС до 182)<span class="add">Болгарские выпады 2×6/нога с лёгкими гантелями + копенгагенская планка 2×20 с (последняя субботняя подкачка)</span></td><td class="num">11</td></tr><tr><th scope="row">Вс 9</th><td><b>Длительная 15 км в Z1</b><span class="add">Велосипед 60 мин легко (в конце 4×10 с ускорений каденса)</span></td><td class="num">15</td></tr>
       </tbody></table>
     </article>
 <p class="cal-phase sharp p2-hdr" data-p2phase="sharp">Фаза 6 · Подводка и реализация №1: Плоские «5 вёрст» < 18:00 (10–30 мая)</p>
@@ -2254,23 +2544,23 @@
       <div class="wk-top">
         <span class="wk-n">Неделя 28</span>
         <h3>10–16 мая · скорость и Эстафета по Садовому кольцу</h3>
-        <span class="wk-km">67 км · эталон ПАНО + острая скорость</span>
-        <p class="wk-focus">Начинаем плавно сбрасывать километраж, повышая остроту и свежесть ног. Во вторник — контрольная сверка субпорога (4×8 мин на ЧСС ~176), в четверг — работа чуть быстрее гоночного темпа (3:30–3:33/км), а в субботу 15 мая — этап Эстафеты по Садовому кольцу за сборную вуза (ровно за 14 дней до штурма sub-18 на плоских «5 вёрст» 29 мая).</p>
+        <span class="wk-km">67 км · эталон ПАНО №4 + острая скорость</span>
+        <p class="wk-focus">Сбрасываем лишний километраж, повышая свежесть и остроту. Во вторник — Эталонная сессия №4 (4×8 мин строго через 60 с на ЧСС ~176: объективно оцениваем, насколько вырос ПАНО с декабрьских 4:35!), в четверг — короткие 400-ки чуть быстрее целевого темпа пятёрки.</p>
       </div>
       <table class="wk-tbl"><tbody>
-        <tr><th scope="row">Пн 10</th><td><b>9 км легко + СБУ + 5×100 м</b><span class="add">Плавание 45 мин спокойно</span></td><td class="num">9</td></tr><tr class="q"><th scope="row">Вт 11</th><td><span class='pill sub'>эталон №4</span><b>4×8 мин через 60 с на ЧСС ~176</b><span class="add">Сравни темп с 15 декабря, 26 января и 23 марта! <span class='pill str'>силовая А</span>Пого 2×8 · присед 2×3 @80% + 2×3 @70% взрывом · носки 2×8 (~22 контакта)</span></td><td class="num">13</td></tr><tr><th scope="row">Ср 12</th><td><span class='pill rest'>кафедра</span><b>9 км спокойно</b><span class="add">Только лёгкий бег</span></td><td class="num">9</td></tr><tr class="hi"><th scope="row">Чт 13</th><td><span class='pill hard'>скорость 3K/5K</span><b>10×400 м через 60 с по 1:24–1:25</b> (темп 3:30–3:33/км)<span class="add">Делает целевой темп 3:35/км субъективно лёгким и просторным</span></td><td class="num">10</td></tr><tr><th scope="row">Пт 14</th><td><b>6 км легко</b><span class="add">Плавание утром 35–40 мин совсем легко</span></td><td class="num">6</td></tr><tr class="q"><th scope="row">Сб 15</th><td><span class='pill sub'>субпорог / старт</span><b>14×400 м через 30 с</b> по 1:35–1:36 (ЧСС до 180)<span class="add"><span class='alt'>Либо за сборную:</span> этап Эстафеты по Садовому кольцу (15 мая) — отличная скоростная проработка за 2 недели до главной пятёрки</span></td><td class="num">8</td></tr><tr><th scope="row">Вс 16</th><td><b>12 км легко</b> + <b>ознакомительный брик:</b> 40 мин вело (Z1–Z2) → 10 мин трусцой<span class="add">Мягко напоминаем ногам транзит вело→бег за 5 недель до триатлона</span></td><td class="num">12</td></tr>
+        <tr><th scope="row">Пн 10</th><td><b>9 км легко + СБУ + 5×100 м</b><span class="add">Плавание 45 мин спокойно</span></td><td class="num">9</td></tr><tr class="q"><th scope="row">Вт 11</th><td><span class='pill sub'>эталон №4</span><b>4×8 мин строго через 60 с на ЧСС ~176</b><span class="add">Ожидаемый выход к маю при весе ~74 кг: ~4:12–4:16/км (дорожка 1%: <b>14,1–14,3 км/ч</b>)! <span class='pill str'>силовая А</span>Пого 2×8 · присед 2×3 @80% + 2×3 @70% взрывом · носки 2×8 (~22 контакта)</span></td><td class="num">13</td></tr><tr><th scope="row">Ср 12</th><td><span class='pill rest'>кафедра</span><b>9 км спокойно</b><span class="add">Только лёгкий бег</span></td><td class="num">9</td></tr><tr class="hi"><th scope="row">Чт 13</th><td><span class='pill hard'>скорость 3K/5K</span><b>10×400 м через 60 с по 1:25–1:26</b> (темп 3:32–3:35/км)<span class="add">Делает целевой темп 3:35–3:37/км субъективно просторным и экономичным</span></td><td class="num">10</td></tr><tr><th scope="row">Пт 14</th><td><b>6 км легко</b><span class="add">Плавание утром 35–40 мин совсем легко</span></td><td class="num">6</td></tr><tr class="q"><th scope="row">Сб 15</th><td><span class='pill sub'>субпорог / старт</span><b>14×400 м через 30 с</b> по 1:36–1:37 (ЧСС до 180)<span class="add"><span class='alt'>Либо за сборную:</span> этап Эстафеты по Садовому кольцу (15 мая) — отличная скоростная проработка за 2 недели до главной пятёрки</span></td><td class="num">8</td></tr><tr><th scope="row">Вс 16</th><td><b>12 км легко</b> + <b>ознакомительный брик:</b> 40 мин вело (Z1–Z2) → 10 мин трусцой<span class="add">Мягко напоминаем ногам транзит вело→бег за 5 недель до триатлона</span></td><td class="num">12</td></tr>
       </tbody></table>
     </article>
 
     <article class="wkb down p2-wk" data-p2phase="sharp" data-p2race="0" data-start="2027-05-17" data-end="2027-05-23" id="wk-29">
       <div class="wk-top">
         <span class="wk-n">Неделя 29 · разгрузка / старт</span>
-        <h3>17–23 мая · генеральная репетиция 3:35/км (ЗаБег.РФ пропускаем)</h3>
-        <span class="wk-km">60 км · последняя тяжёлая работа за 11 дней до пика</span>
-        <p class="wk-focus">Во вторник 18 мая — главная репетиция темпа sub-18 (4×1200 м по 3:35/км) и последнее касание штанги. ЗаБег.РФ (суббота 22 мая) осознанно пропускаем: в центре Москвы там ~50 м набора высоты и плотная стартовая толпа — вместо него спокойно подводимся к абсолютно плоскому утреннему старту «5 вёрст» 29 мая. (Если вуз обязательно ставит 22 мая на закрытие СКБС на стадионе — бежишь 1500/3000 м как подводку за 7 дней до пика).</p>
+        <h3>17–23 мая · честная калибровочная репетиция (ЗаБег.РФ пропускаем)</h3>
+        <span class="wk-km">60 км · решение о стартовом темпе на 29 мая</span>
+        <p class="wk-focus">Во вторник 18 мая — генеральная репетиция 4×1200 м через 2:00 по 3:36–3:37/км и последнее касание штанги. Объективный фильтр: если все 4×1200 м закрываются ровно без завала техники — 29 мая идёшь с первого км на < 18:00 (по 3:36). Если на 3–4-м отрезке тяжело — 29 мая начинаешь по 3:38–3:39 на гарантированные 18:05–18:12 с накатом на финише!</p>
       </div>
       <table class="wk-tbl"><tbody>
-        <tr><th scope="row">Пн 17</th><td><b>8 км легко + СБУ + 4×100 м</b><span class="add">Плавание 40 мин спокойно</span></td><td class="num">8</td></tr><tr class="hi"><th scope="row">Вт 18</th><td><span class='pill hard'>ключ 5K</span><b>4×1200 м через 2:00 по 4:18–4:19</b> (ровно 3:35–3:36/км)<span class="add"><span class='pill str'>последняя штанга</span>Присед 2×3 @75% взрывом, носки стоя 2×6. Без прыжков! Дальше 11 дней ноги только копят пружину</span></td><td class="num">11</td></tr><tr><th scope="row">Ср 19</th><td><span class='pill rest'>кафедра</span><b>8 км спокойно</b><span class="add">Полноценный сон 8+ часов</span></td><td class="num">8</td></tr><tr class="q"><th scope="row">Чт 20</th><td><span class='pill sub'>субпорог</span><b>4×6 мин через 60 с</b> (~4:12–4:16/км, ЧСС 172–177)<span class="add">Поддержка аэробного тонуса без закисления</span></td><td class="num">10</td></tr><tr><th scope="row">Пт 21</th><td><b>5 км трусцой + 4×100 м</b><span class="add">Плавание 35 мин легко</span></td><td class="num">5</td></tr><tr class="q"><th scope="row">Сб 22</th><td><span class='pill sub'>субпорог</span><b>10×400 м через 35 с</b> по 1:35–1:36 (ЧСС до 179)<span class="add"><span class='alt'>ЗаБег.РФ пропускаем (рельеф ~50 м).</span> Если обязательный старт за вуз на стадионе СКБС (22.05) — пробежать 1500/3000 м контролируемо вместо этой сессии</span></td><td class="num">8</td></tr><tr><th scope="row">Вс 23</th><td><b>10 км спокойно в Z1</b><span class="add">Велосипед убираем — начинаем копить гликоген и свежесть к субботе 29 мая</span></td><td class="num">10</td></tr>
+        <tr><th scope="row">Пн 17</th><td><b>8 км легко + СБУ + 4×100 м</b><span class="add">Плавание 40 мин спокойно</span></td><td class="num">8</td></tr><tr class="hi"><th scope="row">Вт 18</th><td><span class='pill hard'>ключ 5K</span><b>4×1200 м через 2:00 по 4:19–4:21</b> (темп 3:36–3:37/км · дорожка 1%: <b>16,6–16,7 км/ч</b>)<span class="add"><span class='pill str'>последняя штанга</span>Присед 2×3 @75% взрывом, носки стоя 2×6. Без прыжков! Дальше 11 дней ноги только копят пружину</span></td><td class="num">11</td></tr><tr><th scope="row">Ср 19</th><td><span class='pill rest'>кафедра</span><b>8 км спокойно</b><span class="add">Полноценный сон 8+ часов</span></td><td class="num">8</td></tr><tr class="q"><th scope="row">Чт 20</th><td><span class='pill sub'>субпорог</span><b>4×6 мин строго через 60 с</b> (~4:14–4:18/км · дорожка 1%: <b>14,0–14,2 км/ч</b>, ЧСС 172–177)<span class="add">Поддержка аэробного тонуса без закисления</span></td><td class="num">10</td></tr><tr><th scope="row">Пт 21</th><td><b>5 км трусцой + 4×100 м</b><span class="add">Плавание 35 мин легко</span></td><td class="num">5</td></tr><tr class="q"><th scope="row">Сб 22</th><td><span class='pill sub'>субпорог</span><b>10×400 м через 35 с</b> по 1:36–1:37 (ЧСС до 179)<span class="add"><span class='alt'>ЗаБег.РФ пропускаем (рельеф ~50 м).</span> Если обязательный старт за вуз на стадионе СКБС (22.05) — пробежать 1500/3000 м контролируемо вместо этой сессии</span></td><td class="num">8</td></tr><tr><th scope="row">Вс 23</th><td><b>10 км спокойно в Z1</b><span class="add">Велосипед убираем — начинаем копить гликоген и свежесть к субботе 29 мая</span></td><td class="num">10</td></tr>
       </tbody></table>
     </article>
 
@@ -2279,10 +2569,10 @@
         <span class="wk-n">Неделя 30 · разгрузка / старт</span>
         <h3>24–30 мая · ГЛАВНЫЙ СТАРТ №1: Плоский «5 вёрст» (< 18:00)</h3>
         <span class="wk-km">43 км · субботний пик суперкомпенсации (29 мая, 09:00)</span>
-        <p class="wk-focus">Идеальный расклад недели под рекорд: кафедра в среду проходит за 3 суток до старта (а не накануне!), старт в субботу 29 мая в 09:00 по утренней прохладе с первой линии без толпы. Локация №1 — «5 вёрст Коломенское» (гладкий асфальтовый стол Царской набережной, 1 разворот) или «5 вёрст Строгино» (рекорд 14:43, быстрые лидеры). Любой дефицит калорий выключен, боевой вес ~73,5–74 кг.</p>
+        <p class="wk-focus">Кафедра в среду проходит за 3 суток до старта, старт в субботу 29 мая в 09:00 по утренней прохладе с первой линии. Локация №1 — «5 вёрст Коломенское» (асфальтовый стол Царской набережной) или «5 вёрст Строгино». Дефицит калорий выключен, боевой вес ~73,5–74 кг.</p>
       </div>
       <table class="wk-tbl"><tbody>
-        <tr><th scope="row">Пн 24</th><td><b>7 км легко + 4×100 м страйдов</b><span class="add">Плавание 30 мин совсем легко (расслабить спину и плечи)</span></td><td class="num">7</td></tr><tr class="q"><th scope="row">Вт 25</th><td><span class='pill sub'>лёгкий тонус</span><b>3×5 мин через 60 с</b> в длинном субпороге (~4:14/км, ЧСС до 175)<span class="add">Без зала и без прыжков — просто поддержать тонус капилляров</span></td><td class="num">8</td></tr><tr><th scope="row">Ср 26</th><td><span class='pill rest'>кафедра</span><b>6 км совсем легко</b> (ЧСС до 135)<span class="add">Кафедра за 3 дня до старта не мешает пику; вечером лечь спать пораньше</span></td><td class="num">6</td></tr><tr class="hi"><th scope="row">Чт 27</th><td><span class='pill hard'>подводка</span><b>3×400 м через 2:00 по 1:25–1:26</b> (темп 3:33–3:35/км)<span class="add">Короткая нейромышечная активация за 48 ч до старта. Ощущение — слишком легко! Разминка 2,5 км, заминка 1,5 км</span></td><td class="num">6</td></tr><tr><th scope="row">Пт 28</th><td><b>Отдых или 3 км трусцой + 2×80 м</b><span class="add">Углеводы 7–8 г/кг (рис, паста, белый хлеб, минимум клетчатки вечером), проверить штрихкод «5 вёрст», сон 8,5 ч</span></td><td class="num">3</td></tr><tr class="hi"><th scope="row">Сб 29</th><td><span class='pill hard'>СТАРТ А1 · 5 КМ</span><b>09:00 · Плоский «5 вёрст» (Коломенское / Строгино) на &lt; 18:00</b><span class="add">В 08:20 разминка 3 км + СБУ + 3×80 м. Старт с 1-й линии! Отсекай вручную по конусам/развороту 2,5 км (ровно <b>8:58–9:00</b>), не верь московскому GPS: <b>3:36 → 3:36 → 3:36 → 3:35 → ≤ 3:34 = 17:57!</b></span></td><td class="num">10</td></tr><tr><th scope="row">Вс 30</th><td><b>Отдых или 3–4 км совсем лёгкой трусцы</b><span class="add">Вело 40 мин совсем легко или прогулка — вымыть лактат перед блоком на 3 км</span></td><td class="num">3</td></tr>
+        <tr><th scope="row">Пн 24</th><td><b>7 км легко + 4×100 м страйдов</b><span class="add">Плавание 30 мин совсем легко (расслабить спину и плечи)</span></td><td class="num">7</td></tr><tr class="q"><th scope="row">Вт 25</th><td><span class='pill sub'>лёгкий тонус</span><b>3×5 мин через 60 с</b> в длинном субпороге (~4:16/км · дорожка 1%: <b>14,1 км/ч</b>, ЧСС до 175)<span class="add">Без зала и без прыжков — просто поддержать тонус капилляров</span></td><td class="num">8</td></tr><tr><th scope="row">Ср 26</th><td><span class='pill rest'>кафедра</span><b>6 км совсем легко</b> (ЧСС до 135)<span class="add">Кафедра за 3 дня до старта не мешает пику; вечером лечь спать пораньше</span></td><td class="num">6</td></tr><tr class="hi"><th scope="row">Чт 27</th><td><span class='pill hard'>подводка</span><b>3×400 м через 2:00 по 1:25–1:26</b> (темп 3:33–3:35/км)<span class="add">Короткая нейромышечная активация за 48 ч до старта. Ощущение — слишком легко! Разминка 2,5 км, заминка 1,5 км</span></td><td class="num">6</td></tr><tr><th scope="row">Пт 28</th><td><b>Отдых или 3 км трусцой + 2×80 м</b><span class="add">Углеводы 7–8 г/кг (рис, паста, белый хлеб, минимум клетчатки вечером), проверить штрихкод «5 вёрст», сон 8,5 ч</span></td><td class="num">3</td></tr><tr class="hi"><th scope="row">Сб 29</th><td><span class='pill hard'>СТАРТ А1 · 5 КМ</span><b>09:00 · Плоский «5 вёрст» (Коломенское / Строгино) на &lt; 18:00</b><span class="add">В 08:20 разминка 3 км + СБУ + 3×80 м. Старт с 1-й линии! Отсекай вручную по конусам/развороту 2,5 км (ровно <b>8:58–9:00</b>), не верь московскому GPS: <b>3:36 → 3:36 → 3:36 → 3:35 → ≤ 3:34 = 17:57!</b></span></td><td class="num">10</td></tr><tr><th scope="row">Вс 30</th><td><b>Отдых или 3–4 км совсем лёгкой трусцы</b><span class="add">Вело 40 мин совсем легко или прогулка — вымыть лактат перед блоком на 3 км</span></td><td class="num">3</td></tr>
       </tbody></table>
     </article>
 <p class="cal-phase sharp p2-hdr" data-p2phase="sharp">Фаза 7 · Пик №2 на зачёт 3 км (< 10:30) (31 мая — 13 июня)</p>
@@ -2290,12 +2580,12 @@
     <article class="wkb p2-wk" data-p2phase="sharp" data-p2race="0" data-start="2027-05-31" data-end="2027-06-06" id="wk-31">
       <div class="wk-top">
         <span class="wk-n">Неделя 31</span>
-        <h3>31 мая — 6 июня · заточка скорости под 3:29/км</h3>
+        <h3>31 мая — 6 июня · заточка скорости под 3:29–3:31/км</h3>
         <span class="wk-km">52 км · удержание ПАНО и скорость 3K</span>
-        <p class="wk-focus">Аэробная база уже на пике после субботней пятёрки 29 мая — строить её заново не нужно. Освежаем ноги, во вторник коротко касаемся субпорога, а в четверг делаем одну острую серию 5×600 м в темпе 3:28–3:30/км. (Если зачёт поставят уже на 4–6 июня — сдвигай подводку Недели 32 сюда; а 6 июня в Лужниках есть резервный плоский шоссейный старт 5 км «Красочный забег»).</p>
+        <p class="wk-focus">Аэробная база уже на пике после субботней пятёрки 29 мая. Освежаем ноги, во вторник коротко касаемся субпорога, а в четверг делаем одну острую серию 5×600 м под реальный целевой темп трёшки (по 2:05–2:07 = 3:28–3:31/км, ориентируясь по фактическому времени 29 мая).</p>
       </div>
       <table class="wk-tbl"><tbody>
-        <tr><th scope="row">Пн 31</th><td><b>8 км легко + СБУ + 4×100 м</b><span class="add">Плавание 45 мин спокойно (длинный гребок + прицеливание)</span></td><td class="num">8</td></tr><tr class="q"><th scope="row">Вт 1</th><td><span class='pill sub'>субпорог</span><b>3×8 мин через 60 с</b> (~4:12–4:16/км, ЧСС 172–177)<span class="add"><span class='pill str'>тонус ЦНС</span>Присед 2×3 @75% быстро, носки стоя 2×6 — 15 мин в зале, без крепатуры</span></td><td class="num">11</td></tr><tr><th scope="row">Ср 2</th><td><span class='pill rest'>кафедра</span><b>8 км спокойно</b><span class="add">Защищённый день</span></td><td class="num">8</td></tr><tr class="hi"><th scope="row">Чт 3</th><td><span class='pill hard'>специфика 3K</span><b>5×600 м через 2:00 по 2:05–2:06</b> (темп 3:28–3:30/км)<span class="add">Ключевая серия под 10:25–10:30. Бежать упруго, без завала техники. (Если зачёт уже 5–6 июня — вместо этого 4×300 м по 1:02)</span></td><td class="num">9</td></tr><tr><th scope="row">Пт 4</th><td><b>5 км трусцой</b><span class="add">Плавание утром 40 мин легко</span></td><td class="num">5</td></tr><tr class="q"><th scope="row">Сб 5</th><td><span class='pill sub'>субпорог</span><b>10×400 м через 35 с</b> по 1:35–1:36<span class="add">Короткая ритмовая работа без закисления</span></td><td class="num">7</td></tr><tr><th scope="row">Вс 6</th><td><b>4 км легко + Бриковая связка:</b> Вело 50 мин (Z2) → Бег 3 км по 4:10–4:15/км<span class="add"><span class='alt'>Резерв плоской 5 км:</span> 6 июня «Красочный забег» в Лужниках (&lt;10 м набора), если нужен шоссейный дубль и зачёт 3 км на следующей неделе</span></td><td class="num">7</td></tr>
+        <tr><th scope="row">Пн 31</th><td><b>8 км легко + СБУ + 4×100 м</b><span class="add">Плавание 45 мин спокойно (длинный гребок + прицеливание)</span></td><td class="num">8</td></tr><tr class="q"><th scope="row">Вт 1</th><td><span class='pill sub'>субпорог</span><b>3×8 мин строго через 60 с</b> (~4:14–4:18/км · дорожка 1%: <b>14,0–14,2 км/ч</b>, ЧСС 172–177)<span class="add"><span class='pill str'>тонус ЦНС</span>Присед 2×3 @75% быстро, носки стоя 2×6 — 15 мин в зале, без крепатуры</span></td><td class="num">11</td></tr><tr><th scope="row">Ср 2</th><td><span class='pill rest'>кафедра</span><b>8 км спокойно</b><span class="add">Защищённый день</span></td><td class="num">8</td></tr><tr class="hi"><th scope="row">Чт 3</th><td><span class='pill hard'>специфика 3K</span><b>5×600 м через 2:00 по 2:05–2:07</b> (темп 3:28–3:31/км)<span class="add">Ключевая серия под 10:25–10:35. Бежать упруго, без завала техники. (Если зачёт уже 5–6 июня — вместо этого 4×300 м по 1:02–1:03)</span></td><td class="num">9</td></tr><tr><th scope="row">Пт 4</th><td><b>5 км трусцой</b><span class="add">Плавание утром 40 мин легко</span></td><td class="num">5</td></tr><tr class="q"><th scope="row">Сб 5</th><td><span class='pill sub'>субпорог</span><b>10×400 м через 35 с</b> по 1:36–1:37<span class="add">Короткая ритмовая работа без закисления</span></td><td class="num">7</td></tr><tr><th scope="row">Вс 6</th><td><b>4 км легко + Бриковая связка:</b> Вело 50 мин (Z2) → Бег 3 км по 4:10–4:15/км<span class="add"><span class='alt'>Резерв плоской 5 км:</span> 6 июня «Красочный забег» в Лужниках (&lt;10 м набора), если 29 мая помешала погода и зачёт 3 км на следующей неделе</span></td><td class="num">7</td></tr>
       </tbody></table>
     </article>
 
@@ -2304,10 +2594,10 @@
         <span class="wk-n">Неделя 32 · разгрузка / старт</span>
         <h3>7–13 июня · ГЛАВНЫЙ СТАРТ №2: Зачёт 3 км на максимум (< 10:30)</h3>
         <span class="wk-km">36 км · сдача 3 км → переключение на триатлон</span>
-        <p class="wk-focus">В календаре зачёт 3 км поставлен на четверг 10 июня (сдвигай связку «активация за 48 ч → день отдыха → зачёт» на точную дату своей сдачи!). Сразу после финиша трёшки чисто беговая программа сезона выполнена — с пятницы 11 июня переключаемся на подготовку к Триатлон-спринту 20 июня.</p>
+        <p class="wk-focus">В календаре зачёт 3 км поставлен на четверг 10 июня (сдвигай связку «активация за 48 ч → день отдыха → зачёт» на точную дату своей сдачи!). Сразу после финиша трёшки переключаемся на подготовку к Триатлон-спринту 20 июня.</p>
       </div>
       <table class="wk-tbl"><tbody>
-        <tr><th scope="row">Пн 7</th><td><b>6 км легко + 4×100 м страйдов</b><span class="add">Плавание 40 мин (включить 3×200 м в темпе спринта через 30 с)</span></td><td class="num">6</td></tr><tr class="hi"><th scope="row">Вт 8</th><td><span class='pill hard'>активация 3K</span><b>4×300 м через 1:45 по 1:02–1:03</b> (темп 3:27–3:30/км)<span class="add">Коротко и звонко за 48 ч до зачёта. Штанга закрыта до конца сезона!</span></td><td class="num">6</td></tr><tr><th scope="row">Ср 9</th><td><span class='pill rest'>кафедра</span><b>Отдых или 3 км трусцой</b><span class="add">Сон 8+ часов перед зачётом</span></td><td class="num">3</td></tr><tr class="hi"><th scope="row">Чт 10</th><td><span class='pill hard'>СТАРТ А2 · 3 КМ</span><b>Зачёт 3000 м на максимум (цель 10:25–10:30)</b><span class="add">Разминка 3 км + СБУ + 3×100 м. Раскладка по кругам 400 м: ровно по <b>1:23,5–1:24,0</b> (1 км: 3:29 → 2 км: 6:59 → финальный км на все деньги: ≤ 3:28 = <b>10:27!</b>)</span></td><td class="num">8</td></tr><tr><th scope="row">Пт 11</th><td><b>Отдых от бега</b><span class="add">Плавание 45 мин (открытая вода / гидрокостюм или бассейн с разворотами без касания стенки ногами!)</span></td><td class="num">0</td></tr><tr class="q"><th scope="row">Сб 12</th><td><span class='pill sub'>брик триатлон №1</span><b>Вело 24 км (внутри 3×6 мин в гоночной мощности) → быстрый Т2 за 60 с → Бег 4 км</b> (первые 500 м сдержанно по 3:55, далее накат по 3:45/км)<span class="add">Главная репетиция бега после велоэтапа за 8 дней до спринта. (Кстати: 12 июня в Крылатском проходит I этап Кубка Грома — спринт)</span></td><td class="num">4</td></tr><tr><th scope="row">Вс 13</th><td><b>9 км спокойно в Z1</b><span class="add">Проверка велосипеда, давления в покрышках, поясного номера и эластичных шнурков на кроссовках</span></td><td class="num">9</td></tr>
+        <tr><th scope="row">Пн 7</th><td><b>6 км легко + 4×100 м страйдов</b><span class="add">Плавание 40 мин (включить 3×200 м в темпе спринта через 30 с)</span></td><td class="num">6</td></tr><tr class="hi"><th scope="row">Вт 8</th><td><span class='pill hard'>активация 3K</span><b>4×300 м через 1:45 по 1:02–1:03</b> (темп 3:27–3:30/км)<span class="add">Коротко и звонко за 48 ч до зачёта. Штанга закрыта до конца сезона!</span></td><td class="num">6</td></tr><tr><th scope="row">Ср 9</th><td><span class='pill rest'>кафедра</span><b>Отдых или 3 км трусцой</b><span class="add">Сон 8+ часов перед зачётом</span></td><td class="num">3</td></tr><tr class="hi"><th scope="row">Чт 10</th><td><span class='pill hard'>СТАРТ А2 · 3 КМ</span><b>Зачёт 3000 м на максимум (цель 10:25–10:33)</b><span class="add">Разминка 3 км + СБУ + 3×100 м. Раскладка по кругам 400 м: ровно по <b>1:23,5–1:24,5</b> (1 км: 3:29–3:30 → 2 км: 7:00 → финальный км на все деньги!)</span></td><td class="num">8</td></tr><tr><th scope="row">Пт 11</th><td><b>Отдых от бега</b><span class="add">Плавание 45 мин (открытая вода / гидрокостюм или бассейн с разворотами без касания стенки ногами!)</span></td><td class="num">0</td></tr><tr class="q"><th scope="row">Сб 12</th><td><span class='pill sub'>брик триатлон №1</span><b>Вело 24 км (внутри 3×6 мин в гоночной мощности) → быстрый Т2 за 60 с → Бег 4 км</b> (первые 500 м сдержанно по 3:55, далее накат по 3:45/км)<span class="add">Главная репетиция бега после велоэтапа за 8 дней до спринта. (12 июня в Крылатском также проходит I этап Кубка Грома — спринт)</span></td><td class="num">4</td></tr><tr><th scope="row">Вс 13</th><td><b>9 км спокойно в Z1</b><span class="add">Проверка велосипеда, давления в покрышках, поясного номера и эластичных шнурков на кроссовках</span></td><td class="num">9</td></tr>
       </tbody></table>
     </article>
 <p class="cal-phase core p2-hdr" data-p2phase="core">Фаза 8 · Триатлон-спринт (20 июня) и выход к военным сборам (14 июня — 4 июля)</p>
@@ -2317,10 +2607,10 @@
         <span class="wk-n">Неделя 33 · разгрузка / старт</span>
         <h3>14–20 июня · ТРИАТЛОН-СПРИНТ (750 м + 20 км + 5 км)</h3>
         <span class="wk-km">22 км бега + 2 плавания + 2 велосессии</span>
-        <p class="wk-focus">После 17:59 на пятёрке и 10:28 на трёшке у тебя сильнейший беговой этап в категории — главное довезти ноги свежими до Т2! На воде не закисляйся на первых 200 м, на вело держи высокий каденс (90–95 об/мин), а в транзитах забери свою «бесплатную минуту».</p>
+        <p class="wk-focus">У тебя сильнейший беговой этап в категории — главное довезти ноги свежими до Т2! На воде не закисляйся на первых 200 м, на вело держи высокий каденс (90–95 об/мин), а в транзитах забери свою «бесплатную минуту».</p>
       </div>
       <table class="wk-tbl"><tbody>
-        <tr><th scope="row">Пн 14</th><td><b>Плавание 1500 м:</b> разминка + <b>3×250 м в темпе спринта</b> (первые 40 м быстро занять воду, далее длинный гребок и прицеливание каждые 6 гребков)<span class="add">Вечером 6 км лёгкого бега в Z1</span></td><td class="num">6</td></tr><tr class="q"><th scope="row">Вт 15</th><td><span class='pill sub'>брик триатлон №2</span><b>Вело 18 км (внутри 3×4 мин в гоночной мощности, последние 500 м каденс 95–100!) → Т2 за 45 с → Бег 2,5 км по 3:42–3:45/км</b><span class="add">Финальная острая связка за 5 дней до гонки</span></td><td class="num">3</td></tr><tr><th scope="row">Ср 16</th><td><span class='pill rest'>кафедра</span><b>5 км совсем легко</b> или полный отдых<span class="add">Сон 8+ часов</span></td><td class="num">5</td></tr><tr><th scope="row">Чт 17</th><td><b>6 км легко + 3×1 мин по 3:40/км</b> через 90 с<span class="add">Вело 30 мин совсем легко (прокрутить ноги на каденсе 90+)</span></td><td class="num">6</td></tr><tr><th scope="row">Пт 18</th><td><b>Плавание 1000 м легко</b> (внутри 4×50 м бодро)<span class="add">Бега нет. Собрать транзитный комплект: очки, шапочка, пояс для номера, фляга изотоника 500 мл на раму, гель за 20 мин до старта</span></td><td class="num">0</td></tr><tr><th scope="row">Сб 19</th><td><b>Предстартовая разминка:</b> 15 мин вело + 2 км бега с 2×100 м<span class="add">Постановка велосипеда и осмотр коридоров Т1/Т2</span></td><td class="num">2</td></tr><tr class="hi"><th scope="row">Вс 20</th><td><span class='pill hard'>СТАРТ А3 · СПРИНТ</span><b>Триатлон-спринт (750 м вода + 20 км вело + 5 км бег)</b><span class="add">Тактика: ① Вода — сесть в ноги ровному пловцу (драфтинг −20% затрат), двухударный кроль; ② Вело — ровно 88–92% порога, за 600 м до Т2 легче передача и каденс 95–100; ③ Бег 5 км — 1-й км под контролем 3:46–3:50, со 2-го км накат по 3:36–3:40!</span></td><td class="num">5</td></tr>
+        <tr><th scope="row">Пн 14</th><td><b>Плавание 1500 м:</b> разминка + <b>3×250 м в темпе спринта</b> (первые 40 м быстро занять воду, далее длинный гребок и прицеливание каждые 6 гребков)<span class="add">Вечером 6 км лёгкого бега в Z1</span></td><td class="num">6</td></tr><tr class="q"><th scope="row">Вт 15</th><td><span class='pill sub'>брик триатлон №2</span><b>Вело 18 км (внутри 3×4 мин в гоночной мощности, последние 500 м каденс 95–100!) → Т2 за 45 с → Бег 2,5 км по 3:43–3:46/км</b><span class="add">Финальная острая связка за 5 дней до гонки</span></td><td class="num">3</td></tr><tr><th scope="row">Ср 16</th><td><span class='pill rest'>кафедра</span><b>5 км совсем легко</b> или полный отдых<span class="add">Сон 8+ часов</span></td><td class="num">5</td></tr><tr><th scope="row">Чт 17</th><td><b>6 км легко + 3×1 мин по 3:40/км</b> через 90 с<span class="add">Вело 30 мин совсем легко (прокрутить ноги на каденсе 90+)</span></td><td class="num">6</td></tr><tr><th scope="row">Пт 18</th><td><b>Плавание 1000 м легко</b> (внутри 4×50 м бодро)<span class="add">Бега нет. Собрать транзитный комплект: очки, шапочка, пояс для номера, фляга изотоника 500 мл на раму, гель за 20 мин до старта</span></td><td class="num">0</td></tr><tr><th scope="row">Сб 19</th><td><b>Предстартовая разминка:</b> 15 мин вело + 2 км бега с 2×100 м<span class="add">Постановка велосипеда и осмотр коридоров Т1/Т2</span></td><td class="num">2</td></tr><tr class="hi"><th scope="row">Вс 20</th><td><span class='pill hard'>СТАРТ А3 · СПРИНТ</span><b>Триатлон-спринт (750 м вода + 20 км вело + 5 км бег)</b><span class="add">Тактика: ① Вода — сесть в ноги ровному пловцу (драфтинг −20% затрат), двухударный кроль; ② Вело — ровно 88–92% порога, за 600 м до Т2 легче передача и каденс 95–100; ③ Бег 5 км — 1-й км под контролем 3:48–3:52, со 2-го км накат по 3:38–3:42!</span></td><td class="num">5</td></tr>
       </tbody></table>
     </article>
 
@@ -2372,7 +2662,7 @@
           <tr class="down"><th scope="row">30 · 29.05</th><td><b>— (Пик «5 вёрст» &lt; 18:00 в субботу 09:00)</b></td><td>Пн плавание 30 мин легко · Вс вело 40 мин Z1 после старта</td></tr>
           <tr><th scope="row">31 · 1.06</th><td>Тонус ЦНС: присед 2×3 @75% быстро, носки 2×6 (15 мин, ноль крепатуры)</td><td>Вс брик: Вело 50 мин Z2 → Бег 3 км по 4:10–4:15/км</td></tr>
           <tr class="down"><th scope="row">32 · ~10.06</th><td><b>— (Зачёт 3 км &lt; 10:30)</b> · штанга закрыта до конца сезона</td><td><b>Сб 12.06 Брик №1:</b> Вело 24 км (3×6 мин порог) → Т2 → Бег 4 км (3:55→3:45)</td></tr>
-          <tr class="down"><th scope="row">33 · 20.06</th><td><b>— (Триатлон-спринт 20.06)</b></td><td><b>Вт 15.06 Брик №2:</b> Вело 18 км (3×4 мин гоночно) → Т2 → Бег 2,5 км по 3:43</td></tr>
+          <tr class="down"><th scope="row">33 · 20.06</th><td><b>— (Триатлон-спринт 20.06)</b></td><td><b>Вт 15.06 Брик №2:</b> Вело 18 км (3×4 мин гоночно) → Т2 → Бег 2,5 км по 3:44</td></tr>
           <tr class="down"><th scope="row">34–35</th><td>ОФП к сборам: подтягивания, отжимания, брусья, кор (2 раза в нед.)</td><td>Купание / вело в удовольствие → с 1 июля военные сборы</td></tr>
         </tbody>
       </table>
@@ -2383,15 +2673,15 @@
       <ul class="note-list">
         <li><span class="mk">01</span><span><b>Вода 750 м — экономия ног.</b> Первые 40–50 м плотно выходишь на чистую воду, затем сразу ловишь выдох и садишься в ноги ровному пловцу (драфтинг экономит до 20% сил). Ноги работают в двухударном поддерживающем ритме — береги их для вело и пятёрки.</span></li>
         <li><span class="mk">02</span><span><b>Вело 20 км и подготовка к Т2.</b> Идёшь ровно на 88–92% порога, пьёшь изотоник каждые 10 мин. За 500–600 м до спешивания скинь передачу на 1–2 звезды легче и подними каденс до <b>95–100 об/мин</b>, чтобы убрать «ватность» ног на первых метрах бега. На кроссовках — эластичные шнурки с фиксатором, номер сразу на поясе-резинке.</span></li>
-        <li><span class="mk">03</span><span><b>Бег 5 км с велосипеда.</b> Не вылетай первый километр быстрее <b>3:46–3:50/км</b> (после велосипеда скорость субъективно не чувствуется!). Со 2-го километра ноги включатся, и ты накатишь финишные 4 км по <b>3:36–3:40/км</b>, обходя десятки соперников.</span></li>
+        <li><span class="mk">03</span><span><b>Бег 5 км с велосипеда.</b> Не вылетай первый километр быстрее <b>3:48–3:52/км</b> (после велосипеда скорость субъективно не чувствуется!). Со 2-го километра ноги включатся, и ты накатишь финишные 4 км по <b>3:38–3:42/км</b>, обходя десятки соперников.</span></li>
         <li><span class="mk">04</span><span><b>Июльские военные сборы.</b> Главный риск на сборах — натереть ахиллы и стопы уставной обувью. Заранее подготовь амортизирующие стельки, пластыри Compeed и плотные носки. Поверх строевой нагрузки никаких интервалов не делай: 20–30 минут лёгкой трусцы в кроссовках 2 раза в неделю полностью удержат капилляры до августа.</span></li>
       </ul>
     </div>
   </section>
 
   <footer>
-    Полный цикл сезона 2026–2027 · 35 недель (2 ноября 2026 — 4 июля 2027) · Часть I: Зима на пороге (нед. 1–23) + Часть II: Весна на скорости (нед. 24–35)<br>
-    Ключевые старты весны–лета: 04.04 Лужники 5 км → 17.04 Косыгина 5 км (B) → 29.05 Плоский «5 вёрст» (&lt;18:00) → Июнь 3 км зачёт (&lt;10:30) → 20.06 Триатлон-спринт → Июль военные сборы
+    Полный цикл сезона 2026–2027 · 35 недель (2 ноября 2026 — 4 июля 2027) · Откалибровано 18.12.2026 по .FIT Garmin (ПАНО 4:26/км = 13,5 км/ч при 79,5 кг) + автокалибровка по весу<br>
+    Ключевые старты весны–лета: 04.04 Лужники 5 км (~18:35) → 17.04 Косыгина 5 км (B) → 29.05 Плоский «5 вёрст» (&lt;18:00) → Июнь 3 км зачёт (&lt;10:30) → 20.06 Триатлон-спринт → Июль военные сборы
   </footer>
 
 </div>
@@ -2450,7 +2740,223 @@
     }
   })();
 
-  // Spring pace calculator
+  // Body-Weight Auto-Calibration of Paces & Treadmill Speeds (anchored to Dec 18 .FIT: 79.5 kg -> LT2 4:26/km, 400 W)
+  (function() {
+    const wInput = document.getElementById('wKgInput');
+    const wRange = document.getElementById('wKgRange');
+    const minusBtn = document.getElementById('wMinusBtn');
+    const plusBtn = document.getElementById('wPlusBtn');
+    const resetBtn = document.getElementById('wResetBtn');
+    const hotBtn = document.getElementById('wHotGymBtn');
+    if (!wInput) return;
+
+    const BASE_W = 79.5;
+    const BASE_LT2_SEC = 266.0; // 4:26 /km at 79.5 kg, 1% incline
+    const BASE_PWR = 400.0;
+
+    let weightKg = parseFloat(localStorage.getItem('season2027_weight_kg') || '79.5');
+    if (isNaN(weightKg) || weightKg < 68 || weightKg > 90) weightKg = 79.5;
+    let enginePct = parseFloat(localStorage.getItem('season2027_engine_pct') || '0');
+    if (isNaN(enginePct) || enginePct < -5 || enginePct > 15) enginePct = 0;
+    let hotGym = localStorage.getItem('season2027_gym_hot') === '1';
+
+    function fmtPace(sec) {
+      sec = Math.round(sec);
+      const m = Math.floor(sec / 60), s = sec % 60;
+      return m + ':' + (s < 10 ? '0' + s : s);
+    }
+    function fmtKmh(secPerKm) {
+      return (3600.0 / secPerKm).toFixed(1).replace('.', ',');
+    }
+    function fmtNum(n, dec) {
+      return Number(n).toFixed(dec).replace('.', ',');
+    }
+
+    function syncControls() {
+      wInput.value = weightKg.toFixed(1);
+      wRange.value = Math.max(72, Math.min(83, weightKg)).toFixed(1);
+      document.querySelectorAll('#wWeightPresets [data-w]').forEach(function(b) {
+        b.classList.toggle('active', Math.abs(parseFloat(b.getAttribute('data-w')) - weightKg) < 0.06);
+      });
+      document.querySelectorAll('#wEnginePresets [data-eng]').forEach(function(b) {
+        b.classList.toggle('active', Math.abs(parseFloat(b.getAttribute('data-eng')) - enginePct) < 0.06);
+      });
+      hotBtn.classList.toggle('active', hotGym);
+      hotBtn.setAttribute('aria-pressed', hotGym ? 'true' : 'false');
+      hotBtn.textContent = hotGym
+        ? 'Зал: душно / без обдува (−0,2..0,3 км/ч на пульс)'
+        : 'Зал: нормальный обдув (уклон 1%)';
+    }
+
+    function recalcWeight() {
+      localStorage.setItem('season2027_weight_kg', weightKg.toFixed(1));
+      localStorage.setItem('season2027_engine_pct', String(enginePct));
+      localStorage.setItem('season2027_gym_hot', hotGym ? '1' : '0');
+      syncControls();
+
+      const pwr = BASE_PWR * (1.0 + enginePct / 100.0);
+      const wpkg = pwr / weightKg;
+      const lt2Outdoor = BASE_LT2_SEC * Math.pow(weightKg / BASE_W, 0.80) / (1.0 + enginePct / 100.0);
+      const heatAdd = hotGym ? 4.0 : 0.0; // +4 sec/km (~ -0.22 km/h) on treadmill if hot gym without fan
+      const lt2Belt = lt2Outdoor + heatAdd;
+
+      // Subthreshold & training zones (outdoor/track vs treadmill 1% belt)
+      const subL1 = lt2Belt + 9,  subL2 = lt2Belt + 12, subLMid = lt2Belt + 10;
+      const subM1 = lt2Belt + 1,  subM2 = lt2Belt + 4,  subMMid = lt2Belt + 2;
+      const sub3m1 = lt2Belt - 3, sub3m2 = lt2Belt,     sub3mMid = lt2Belt - 2;
+      const sub400_1 = lt2Outdoor - 8, sub400_2 = lt2Outdoor - 4;
+      const sub400Belt1 = lt2Belt - 7, sub400Belt2 = lt2Belt - 3;
+      const easy1 = lt2Belt + 70, easy2 = lt2Belt + 104;
+      const vo2_1 = lt2Belt - 28, vo2_2 = lt2Belt - 24, vo2Mid = lt2Belt - 26;
+      const eq5k = 5.0 * (lt2Outdoor - 26.0);
+
+      // KPI cards
+      document.getElementById('wc-lt2-main').textContent =
+        fmtPace(lt2Belt) + ' /км · ' + fmtKmh(lt2Belt) + ' км/ч';
+      document.getElementById('wc-lt2-sub').textContent =
+        'Удельная мощность: ' + fmtNum(wpkg, 2) + ' Вт/кг (~' + Math.round(pwr) + ' Вт)';
+
+      document.getElementById('wc-subl-main').textContent =
+        fmtKmh(subL2) + '–' + fmtKmh(subL1) + ' км/ч';
+      document.getElementById('wc-subl-sub').textContent =
+        'Темп ленты: ' + fmtPace(subL1) + '–' + fmtPace(subL2) + ' /км · цель ' + fmtKmh(subLMid) + ' км/ч';
+
+      document.getElementById('wc-subm-main').textContent =
+        fmtKmh(subM2) + '–' + fmtKmh(subM1) + ' км/ч';
+      document.getElementById('wc-subm-sub').textContent =
+        'Темп ленты: ' + fmtPace(subM1) + '–' + fmtPace(subM2) + ' /км · цель ' + fmtKmh(subMMid) + ' км/ч';
+
+      document.getElementById('wc-subs-main').textContent =
+        fmtKmh(sub3m2) + '–' + fmtKmh(sub3m1) + ' км/ч';
+      document.getElementById('wc-subs-sub').textContent =
+        '3 мин: ' + fmtPace(sub3m1) + '–' + fmtPace(sub3m2) + '/км · 400 м: ' +
+        fmtPace(sub400_1 * 0.4) + '–' + fmtPace(sub400_2 * 0.4);
+
+      // Topbar badge
+      const topBadge = document.getElementById('topWeightBadge');
+      if (topBadge) {
+        topBadge.textContent =
+          '⚖ Вес ' + fmtNum(weightKg, 1) + ' кг → ПАНО ' + fmtPace(lt2Belt) + ' · ' + fmtKmh(lt2Belt) + ' км/ч';
+      }
+
+      // Main Part I Pace Zones Table live cells
+      document.getElementById('zt-weight-tag').textContent =
+        '(авто: ' + fmtNum(weightKg, 1) + ' кг' + (enginePct > 0 ? ', +' + fmtNum(enginePct, 1) + '% мотор' : '') + (hotGym ? ', душный зал' : '') + ')';
+
+      document.getElementById('zt-easy-out').innerHTML =
+        fmtPace(lt2Outdoor + 69) + '–' + fmtPace(lt2Outdoor + 104) + ' (манеж)<br><span style="color:var(--muted);font-size:11px">6:20–7:30 (снег)</span>';
+      document.getElementById('zt-easy-tp').textContent = fmtPace(easy1) + '–' + fmtPace(easy2) + ' /км';
+      document.getElementById('zt-easy-spd').textContent = fmtKmh(easy2) + '–' + fmtKmh(easy1) + ' км/ч';
+
+      document.getElementById('zt-subl-out').textContent = fmtPace(lt2Outdoor + 8) + '–' + fmtPace(lt2Outdoor + 12) + ' /км';
+      document.getElementById('zt-subl-tp').innerHTML = '<b>' + fmtPace(subL1) + '–' + fmtPace(subL2) + ' /км</b>';
+      document.getElementById('zt-subl-spd').textContent = fmtKmh(subL2) + '–' + fmtKmh(subL1) + ' км/ч';
+      document.getElementById('zt-subl-btn').textContent = 'цель: ' + fmtKmh(subLMid) + ' км/ч';
+
+      document.getElementById('zt-subm-out').textContent = fmtPace(lt2Outdoor) + '–' + fmtPace(lt2Outdoor + 4) + ' /км';
+      document.getElementById('zt-subm-tp').innerHTML = '<b>' + fmtPace(subM1) + '–' + fmtPace(subM2) + ' /км</b>';
+      document.getElementById('zt-subm-spd').textContent = fmtKmh(subM2) + '–' + fmtKmh(subM1) + ' км/ч';
+      document.getElementById('zt-subm-btn').textContent = 'цель: ' + fmtKmh(subMMid) + ' км/ч (' + fmtPace(subMMid) + ')';
+
+      document.getElementById('zt-sub3m-tp').innerHTML = '<b>' + fmtPace(sub3m1) + '–' + fmtPace(sub3m2) + ' /км</b>';
+      document.getElementById('zt-sub3m-spd').textContent = fmtKmh(sub3m2) + '–' + fmtKmh(sub3m1) + ' км/ч';
+      document.getElementById('zt-sub3m-btn').textContent = 'цель: ' + fmtKmh(sub3mMid) + ' км/ч';
+
+      document.getElementById('zt-sub400-out').innerHTML =
+        '<b>' + fmtPace(sub400_1 * 0.4) + '–' + fmtPace(sub400_2 * 0.4) + '</b> /400м<br><span style="color:var(--muted);font-size:11px">' +
+        fmtPace(sub400_1) + '–' + fmtPace(sub400_2) + ' /км</span>';
+      document.getElementById('zt-sub400-tp').innerHTML =
+        fmtPace(sub400Belt1) + '–' + fmtPace(sub400Belt2) + ' /км<br><span style="color:var(--muted);font-size:11px">' +
+        fmtPace(((sub400Belt1 + sub400Belt2) / 2) * 0.4) + ' на ленте</span>';
+      document.getElementById('zt-sub400-spd').textContent = fmtKmh(sub400Belt2) + '–' + fmtKmh(sub400Belt1) + ' км/ч';
+
+      document.getElementById('zt-lt2-out').textContent = fmtPace(lt2Outdoor - 1) + '–' + fmtPace(lt2Outdoor + 2) + ' /км';
+      document.getElementById('zt-lt2-tp').textContent = fmtPace(lt2Belt) + ' /км';
+      document.getElementById('zt-lt2-spd').textContent = fmtKmh(lt2Belt) + ' км/ч';
+
+      document.getElementById('zt-vo2-out').innerHTML =
+        fmtPace(lt2Outdoor - 30) + '–' + fmtPace(lt2Outdoor - 26) + ' /км';
+      document.getElementById('zt-vo2-tp').textContent = fmtPace(vo2_1) + '–' + fmtPace(vo2_2) + ' /км';
+      document.getElementById('zt-vo2-spd').textContent = fmtKmh(vo2_2) + '–' + fmtKmh(vo2_1) + ' км/ч';
+
+      // Highlight matching Block A / B / C row
+      const recBlock = subLMid <= 263.5 ? 'C' : (subLMid <= 270.5 ? 'B' : 'A');
+      ['A', 'B', 'C'].forEach(function(code) {
+        const tr = document.getElementById('blk-row-' + code);
+        if (tr) tr.classList.toggle('key-row', code === recBlock);
+      });
+      const blkNames = { A: 'Блок A (реал)', B: 'Блок B', C: 'Блок C' };
+
+      // Status bar summary
+      const diffSec = Math.round(BASE_LT2_SEC - lt2Outdoor);
+      const diffTxt = diffSec === 0
+        ? 'базовая точка 18.12'
+        : (diffSec > 0 ? 'выигрыш −' + diffSec + ' с/км (+' + fmtNum((3600/lt2Outdoor) - (3600/BASE_LT2_SEC), 2) + ' км/ч) к 18.12'
+                       : '+' + Math.abs(diffSec) + ' с/км медленнее базы 18.12');
+      document.getElementById('wc-status-bar').innerHTML =
+        'При весе <b>' + fmtNum(weightKg, 1) + ' кг</b> (' + diffTxt + '): соответствует <b>' + blkNames[recBlock] +
+        '</b> · Лёгкий бег на дорожке (1%): <b>' + fmtKmh(easy2) + '–' + fmtKmh(easy1) + ' км/ч (' +
+        fmtPace(easy1) + '–' + fmtPace(easy2) + '/км)</b> · Текущий эквивалент 5 км (сухо/манеж): <b>~' + fmtPace(eq5k) + '</b>';
+
+      // Update live inline treadmill badges across Part I calendar workouts
+      const wTag = fmtNum(weightKg, 1) + ' кг';
+      document.querySelectorAll('.live-tm').forEach(function(el) {
+        const z = el.getAttribute('data-tm');
+        if (z === 'subL') {
+          el.textContent = '⚖ Авто (' + wTag + '): лента 1% — ' + fmtPace(subLMid) + '/км · ' + fmtKmh(subLMid) + ' км/ч';
+        } else if (z === 'subM') {
+          el.textContent = '⚖ Авто (' + wTag + '): лента 1% — ' + fmtPace(subMMid) + '/км · ' + fmtKmh(subMMid) + ' км/ч';
+        } else if (z === 'sub3m') {
+          el.textContent = '⚖ Авто (' + wTag + '): 3 мин на ленте 1% — ' + fmtPace(sub3mMid) + '/км · ' + fmtKmh(sub3mMid) + ' км/ч (400 м: ' + fmtPace(((sub400_1 + sub400_2)/2) * 0.4) + ')';
+        } else if (z === 'vo2') {
+          el.textContent = '⚖ Авто (' + wTag + '): лента 1% — ' + fmtPace(vo2Mid) + '/км · ' + fmtKmh(vo2Mid) + ' км/ч';
+        }
+      });
+    }
+
+    wInput.addEventListener('input', function() {
+      const v = parseFloat(String(wInput.value).replace(',', '.'));
+      if (!isNaN(v) && v >= 68 && v <= 90) { weightKg = Math.round(v * 10) / 10; recalcWeight(); }
+    });
+    wRange.addEventListener('input', function() {
+      const v = parseFloat(wRange.value);
+      if (!isNaN(v)) { weightKg = Math.round(v * 10) / 10; recalcWeight(); }
+    });
+    minusBtn.addEventListener('click', function() {
+      weightKg = Math.max(68, Math.round((weightKg - 0.5) * 10) / 10);
+      recalcWeight();
+    });
+    plusBtn.addEventListener('click', function() {
+      weightKg = Math.min(90, Math.round((weightKg + 0.5) * 10) / 10);
+      recalcWeight();
+    });
+    document.querySelectorAll('#wWeightPresets [data-w]').forEach(function(b) {
+      b.addEventListener('click', function() {
+        weightKg = parseFloat(b.getAttribute('data-w'));
+        recalcWeight();
+      });
+    });
+    document.querySelectorAll('#wEnginePresets [data-eng]').forEach(function(b) {
+      b.addEventListener('click', function() {
+        enginePct = parseFloat(b.getAttribute('data-eng'));
+        recalcWeight();
+      });
+    });
+    hotBtn.addEventListener('click', function() {
+      hotGym = !hotGym;
+      recalcWeight();
+    });
+    resetBtn.addEventListener('click', function() {
+      weightKg = 79.5;
+      enginePct = 0;
+      hotGym = false;
+      recalcWeight();
+    });
+
+    recalcWeight();
+  })();
+
+  // Spring pace calculator (Part II, with treadmill 1% speeds in km/h)
   (function() {
     const inp = document.getElementById('april5k');
     const status = document.getElementById('calcStatus');
@@ -2459,6 +2965,9 @@
       sec = Math.round(sec);
       const m = Math.floor(sec / 60), s = sec % 60;
       return m + ':' + (s < 10 ? '0' + s : s);
+    }
+    function kmh(sec) {
+      return (3600.0 / sec).toFixed(1).replace('.', ',');
     }
     function recalc(val) {
       const m = String(val).trim().match(/^(\d{1,2}):(\d{2})$/);
@@ -2470,18 +2979,33 @@
       const subL1 = lt2 + 10, subL2 = lt2 + 16;
       const subS1 = lt2 - 4,  subS2 = lt2 + 2;
       const easy1 = p5 + 84,  easy2 = p5 + 124;
-      const target5k = Math.max(215, Math.round(p5 - 6));
+      const step1 = Math.max(216, Math.round(p5 - 4));
+      const step2 = Math.max(215, Math.round(p5 - 8));
+      const p3k1 = Math.max(207, step2 - 7);
 
       document.getElementById('p-easy').textContent = fmt(easy1) + '–' + fmt(easy2) + ' /км';
+      document.getElementById('p-easy-spd').innerHTML = '<b>' + kmh(easy2) + '–' + kmh(easy1) + ' км/ч</b>';
+
       document.getElementById('p-sub-l').textContent = fmt(subL1) + '–' + fmt(subL2) + ' /км';
+      document.getElementById('p-sub-l-spd').innerHTML = '<b style="color:var(--sub)">' + kmh(subL2) + '–' + kmh(subL1) + ' км/ч</b>';
+
       document.getElementById('p-sub-s').textContent =
         fmt(subS1) + '–' + fmt(subS2) + ' /км (' + fmt(subS1 * 0.4) + '–' + fmt(subS2 * 0.4) + ' / 400 м)';
+      document.getElementById('p-sub-s-spd').innerHTML = '<b style="color:var(--sub)">' + kmh(subS2) + '–' + kmh(subS1) + ' км/ч</b>';
+
       document.getElementById('p-5k').innerHTML =
-        '<b>' + fmt(target5k) + '–' + fmt(target5k + 2) + ' /км</b> (' +
-        fmt(target5k * 0.4) + '–' + fmt((target5k + 2) * 0.4) + ' / 400 м)';
-      status.textContent = (total - 1080 <= 30)
-        ? 'Расчётный ПАНО: ~' + fmt(lt2) + '/км · прямая готовность атаковать < 18:00 к 29 мая'
-        : 'Расчётный ПАНО: ~' + fmt(lt2) + '/км · промежуточный ориентир на 29 мая: ~' + fmt(target5k * 5);
+        '<b>' + fmt(step1) + ' → ' + fmt(step2) + ' /км</b> (' +
+        fmt(step1 * 0.4) + ' → ' + fmt(step2 * 0.4) + ' / 400 м)';
+      document.getElementById('p-5k-spd').innerHTML = '<b style="color:var(--hard)">' + kmh(step1) + ' → ' + kmh(step2) + ' км/ч</b>';
+
+      document.getElementById('p-3k').innerHTML =
+        '<b>' + fmt(p3k1) + '–' + fmt(p3k1 + 3) + ' /км</b> (' +
+        fmt(p3k1 * 0.4) + '–' + fmt((p3k1 + 3) * 0.4) + ' / 400 м)';
+      document.getElementById('p-3k-spd').innerHTML = '<b style="color:var(--hard)">' + kmh(p3k1 + 3) + '–' + kmh(p3k1) + ' км/ч</b>';
+
+      status.textContent = (total - 1080 <= 40)
+        ? 'Расчётный ПАНО к апрелю: ~' + fmt(lt2) + '/км (' + kmh(lt2) + ' км/ч) · ступенчатый выход на ' + fmt(step2 * 5) + ' (штурм < 18:00) к 29 мая'
+        : 'Расчётный ПАНО к апрелю: ~' + fmt(lt2) + '/км (' + kmh(lt2) + ' км/ч) · реалистичный целевой ориентир на 29 мая: ~' + fmt(step2 * 5);
     }
     inp.addEventListener('input', function() { recalc(inp.value); });
     document.querySelectorAll('.calc-preset[data-time]').forEach(function(b) {
